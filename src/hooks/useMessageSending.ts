@@ -169,7 +169,11 @@ export function sendBotCommand(
   cmd: BotCommand,
   options: Record<string, string | number | boolean>,
 ): boolean {
-  if (!ircClient.isSocketOpen(serverId)) return false;
+  if (
+    !ircClient.isSocketOpen(serverId) ||
+    ircClient.clientTagDenied(serverId, "draft/bot-cmd")
+  )
+    return false;
   // Per spec §Invoking a command: the base64 of the compact JSON invocation
   // rides in +draft/bot-cmd. How it is addressed depends on the context.
   switch (botCommandRoute(cmd, channel !== null)) {

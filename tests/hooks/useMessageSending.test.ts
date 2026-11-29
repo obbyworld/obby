@@ -345,4 +345,12 @@ describe("one bot command invocation", () => {
     expect(send(["public"], null)).toBe(false);
     expect(sendRaw).not.toHaveBeenCalled();
   });
+
+  it("reports a command as not sent while the server denies its tag", () => {
+    vi.spyOn(ircClient, "clientTagDenied").mockImplementation(
+      (_, name) => name === "draft/bot-cmd",
+    );
+    expect(send(["public"], channel)).toBe(false);
+    expect(sendRaw).not.toHaveBeenCalled();
+  });
 });

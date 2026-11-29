@@ -22,7 +22,11 @@ import {
 } from "../ircUtils";
 import { createBatchId, splitLongMessage } from "../messageProtocol";
 import { createSocket, type ISocket } from "../socket";
-import { capsRequiredFor } from "./capGate";
+import {
+  capsRequiredFor,
+  isClientTagDenied,
+  withoutDeniedClientTags,
+} from "./capGate";
 import { IRC_DISPATCH } from "./handlers";
 import type { IRCClientContext } from "./IRCClientContext";
 import {
@@ -920,6 +924,7 @@ export class IRCClient implements IRCClientContext {
         this.servers.set(server.id, server);
       }
       this.setCapabilities(server.id, []);
+      this.isupportValues.delete(server.id);
       this.closeReplacedSocket(server.id);
       this.sockets.set(server.id, socket);
       // A reconnect reuses this server object, so we ignore late events from a socket we already replaced.
@@ -1298,32 +1303,44 @@ export class IRCClient implements IRCClientContext {
       });
       return;
     }
+    const line = withoutDeniedClientTags(
+      command,
+      this.isupportValues.get(serverId)?.get("CLIENTTAGDENY"),
+    );
+    if (line === null) {
+      this.triggerEvent("rawLine", {
+        serverId,
+        direction: "info",
+        line: `** dropped TX (CLIENTTAGDENY): ${command}`,
+      });
+      return;
+    }
     // Servers count a command they did not offer as flood, so we drop it here for every caller.
-    const missing = capsRequiredFor(command).find(
+    const missing = capsRequiredFor(line).find(
       (cap) => !this.hasCapability(serverId, cap),
     );
     if (missing) {
       this.triggerEvent("rawLine", {
         serverId,
         direction: "info",
-        line: `** dropped TX (no ${missing} cap): ${command}`,
+        line: `** dropped TX (no ${missing} cap): ${line}`,
       });
       return;
     }
     const socket = this.sockets.get(serverId);
     if (socket && socket.readyState === WebSocket.OPEN) {
-      socket.send(command);
+      socket.send(line);
       this.triggerEvent("rawLine", {
         serverId,
         direction: "tx",
-        line: command,
+        line,
       });
     } else {
       console.error(`Socket for server ${serverId} is not open`);
       this.triggerEvent("rawLine", {
         serverId,
         direction: "info",
-        line: `** dropped TX (socket not open): ${command}`,
+        line: `** dropped TX (socket not open): ${line}`,
       });
     }
   }
@@ -1545,6 +1562,13 @@ export class IRCClient implements IRCClientContext {
     return advertised > 0
       ? Math.min(CHATHISTORY_PAGE_SIZE, advertised)
       : CHATHISTORY_PAGE_SIZE;
+  }
+
+  clientTagDenied(serverId: string, name: string): boolean {
+    return isClientTagDenied(
+      this.isupportValues.get(serverId)?.get("CLIENTTAGDENY"),
+      name,
+    );
   }
 
   chantypes(serverId: string): string {

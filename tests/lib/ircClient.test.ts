@@ -179,6 +179,59 @@ describe("IRCClient", () => {
         [],
       ]);
     });
+
+    describe("CLIENTTAGDENY", () => {
+      const isupport = (socket: MockWebSocket, tokens: string) =>
+        socket.simulateMessage(
+          `:irc.example.com 005 testuser ${tokens} :are supported by this server\r\n`,
+        );
+      const tagged = (socket: MockWebSocket) =>
+        socket.sentMessages.filter((line) => line.includes("TAGMSG"));
+
+      async function connectWithTags(serverId?: string) {
+        const connection = await connectSocket(serverId);
+        connection.socket.simulateMessage(
+          ":irc.example.com CAP * ACK :message-tags draft/bot-cmds\r\n",
+        );
+        return connection;
+      }
+
+      test("sends every client tag while the token is absent", async () => {
+        const { server, socket } = await connectWithTags();
+        client.sendRaw(server.id, "@+draft/bot-cmds-query TAGMSG bot");
+        expect(tagged(socket)).toEqual(["@+draft/bot-cmds-query TAGMSG bot"]);
+      });
+
+      test("strips denied tags and drops a TAGMSG left with none", async () => {
+        const { server, socket } = await connectWithTags();
+        isupport(socket, "CLIENTTAGDENY=*,-typing");
+        client.sendRaw(server.id, "@+draft/bot-cmds-query TAGMSG bot");
+        client.sendRaw(server.id, "@+typing=active;+draft/react=x TAGMSG #a");
+        client.sendRaw(server.id, "@+draft/reply=1;label=a PRIVMSG #a :hi");
+        expect(tagged(socket)).toEqual(["@+typing=active TAGMSG #a"]);
+        expect(socket.sentMessages).toContain("@label=a PRIVMSG #a :hi");
+        expect(client.clientTagDenied(server.id, "draft/bot-cmd")).toBe(true);
+      });
+
+      test("honours an ISUPPORT update and deletion", async () => {
+        const { server, socket } = await connectWithTags();
+        isupport(socket, "CLIENTTAGDENY=draft/bot-cmds-query");
+        client.sendRaw(server.id, "@+draft/bot-cmds-query TAGMSG bot");
+        isupport(socket, "-CLIENTTAGDENY");
+        client.sendRaw(server.id, "@+draft/bot-cmds-query TAGMSG bot");
+        expect(tagged(socket)).toEqual(["@+draft/bot-cmds-query TAGMSG bot"]);
+      });
+
+      test("a reconnect starts with nothing denied", async () => {
+        const first = await connectWithTags();
+        isupport(first.socket, "CLIENTTAGDENY=*");
+        const second = await connectWithTags(first.server.id);
+        client.sendRaw(first.server.id, "@+draft/bot-cmds-query TAGMSG bot");
+        expect(tagged(second.socket)).toEqual([
+          "@+draft/bot-cmds-query TAGMSG bot",
+        ]);
+      });
+    });
   });
 
   describe("connect", () => {
