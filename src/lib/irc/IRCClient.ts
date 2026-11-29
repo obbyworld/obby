@@ -14,7 +14,12 @@ import type {
   WhoisSession,
 } from "../../types";
 import { parseIrcUrl } from "../ircUrlParser";
-import { chantypesOf, isChannelTarget, parseMessageTags } from "../ircUtils";
+import {
+  chantypesOf,
+  formatTags,
+  isChannelTarget,
+  parseMessageTags,
+} from "../ircUtils";
 import { createBatchId, splitLongMessage } from "../messageProtocol";
 import { createSocket, type ISocket } from "../socket";
 import { IRC_DISPATCH } from "./handlers";
@@ -121,7 +126,10 @@ export interface EventMap {
     sender: string;
   };
   NAMES: BaseIRCEvent & { channelName: string; users: User[] };
-  "CAP LS": BaseIRCEvent & { cliCaps: string };
+  "CAP LS": BaseIRCEvent & {
+    values: Record<string, string>;
+    isFirstLine: boolean;
+  };
   "CAP ACK": BaseIRCEvent & { cliCaps: string };
   ISUPPORT: BaseIRCEvent & { key: string; value: string };
   CAP_ACKNOWLEDGED: BaseIRCEvent & { key: string; capabilities: string };
@@ -625,6 +633,14 @@ function splitCapToken(token: string): { cap: string; value?: string } {
     : { cap: token.slice(0, eq), value: token.slice(eq + 1) };
 }
 
+/** A connect that we closed on purpose before its socket opened. */
+export class ConnectionClosedError extends Error {
+  constructor(address: string) {
+    super(`Connection to ${address} was closed`);
+    this.name = "ConnectionClosedError";
+  }
+}
+
 export class IRCClient implements IRCClientContext {
   private sockets: Map<string, ISocket> = new Map();
   servers: Map<string, Server> = new Map();
@@ -638,6 +654,7 @@ export class IRCClient implements IRCClientContext {
   private saslCredentials: Map<string, { username: string; password: string }> =
     new Map();
   private pendingConnections: Map<string, Promise<Server>> = new Map();
+  private cancelPendingConnection: Map<string, () => void> = new Map();
   // Requested capabilities still awaiting an ACK. A long CAP REQ is split
   // across batches and the server may ACK in arbitrary pieces, so completion
   // is tracked by name rather than by counting ACK lines.
@@ -653,6 +670,7 @@ export class IRCClient implements IRCClientContext {
   rateLimitedServers: Map<string, number> = new Map(); // Track rate-limited servers (serverId -> timestamp)
   private pingTimers: Map<string, NodeJS.Timeout> = new Map(); // Track ping timers per server
   pongTimeouts: Map<string, NodeJS.Timeout> = new Map(); // Track pong timeouts per server
+  joinsDuringReady: Map<string, Set<string>> = new Map();
   private serverConnectParams: Map<
     string,
     {
@@ -813,6 +831,9 @@ export class IRCClient implements IRCClientContext {
 
     // Create a new connection promise and store it
     const connectionPromise = new Promise<Server>((resolve, reject) => {
+      this.cancelPendingConnection.set(connectionKey, () =>
+        reject(new ConnectionClosedError(`${host}:${port}`)),
+      );
       let protocol: "wss" | "ircs" | "irc" = "wss";
       let actualHost = host;
       let actualPort = port;
@@ -892,6 +913,8 @@ export class IRCClient implements IRCClientContext {
       }
       this.closeReplacedSocket(server.id);
       this.sockets.set(server.id, socket);
+      // A reconnect reuses this server object, so we ignore late events from a socket we already replaced.
+      const isCurrentSocket = () => this.sockets.get(server.id) === socket;
       this.serverConnectParams.set(server.id, {
         name,
         host,
@@ -946,6 +969,7 @@ export class IRCClient implements IRCClientContext {
           direction: "info",
           line: `** connected to ${actualHost}:${actualPort}`,
         });
+        this.capLsAccumulated.delete(server.id);
         socket.send("CAP LS 302");
 
         // Send password if provided (before CAP negotiation completes)
@@ -965,7 +989,7 @@ export class IRCClient implements IRCClientContext {
         // to ensure connection is fully established before sending PINGs
 
         socket.onclose = () => {
-          if (!this.servers.has(server.id)) {
+          if (!this.servers.has(server.id) || !isCurrentSocket()) {
             return;
           }
 
@@ -1000,6 +1024,7 @@ export class IRCClient implements IRCClientContext {
       };
 
       socket.onerror = (error) => {
+        if (!isCurrentSocket()) return;
         const cause =
           error instanceof Error
             ? error.message
@@ -1032,21 +1057,7 @@ export class IRCClient implements IRCClientContext {
         const serverId = Array.from(this.servers.keys()).find(
           (id) => this.sockets.get(id) === socket,
         );
-        if (serverId) {
-          const data =
-            typeof event.data === "string"
-              ? event.data
-              : String(event.data ?? "");
-          for (const line of data.split(/\r?\n/)) {
-            if (line.length === 0) continue;
-            this.triggerEvent("rawLine", {
-              serverId,
-              direction: "rx",
-              line,
-            });
-          }
-          this.handleMessage(event.data, serverId);
-        }
+        if (serverId) this.receiveFromSocket(serverId, event.data);
       };
     });
 
@@ -1054,9 +1065,12 @@ export class IRCClient implements IRCClientContext {
     this.pendingConnections.set(connectionKey, connectionPromise);
 
     // Clean up the pending connection when it resolves or rejects
-    connectionPromise.finally(() => {
-      this.pendingConnections.delete(connectionKey);
-    });
+    connectionPromise
+      .finally(() => {
+        this.pendingConnections.delete(connectionKey);
+        this.cancelPendingConnection.delete(connectionKey);
+      })
+      .catch(() => {});
 
     return connectionPromise;
   }
@@ -1066,7 +1080,13 @@ export class IRCClient implements IRCClientContext {
     if (socket) {
       const message =
         quitMessage || i18n._({ id: "Obby - Bringing IRC to the future" });
-      socket.send(`QUIT :${message}`);
+      // A socket that is still opening throws on send, so we only say goodbye on an open one.
+      if (socket.readyState === WebSocket.OPEN) socket.send(`QUIT :${message}`);
+      // We end this connection on purpose, so we detach its handlers to keep a late close or error from touching the next session.
+      socket.onopen = null;
+      socket.onmessage = null;
+      socket.onerror = null;
+      socket.onclose = null;
       socket.close();
       this.sockets.delete(serverId);
     }
@@ -1078,11 +1098,12 @@ export class IRCClient implements IRCClientContext {
         serverId: server.id,
         connectionState: "disconnected",
       });
-      // connect() keys the pending promise by serverId when present and
-      // falls back to host:port, so clear both to avoid a stuck entry
-      // that would block a later reconnect for the same server.
-      this.pendingConnections.delete(serverId);
-      this.pendingConnections.delete(`${server.host}:${server.port}`);
+      // connect() keys the pending promise by serverId or host:port, and the
+      // socket's handlers are detached above, so we settle both entries here.
+      for (const key of [serverId, `${server.host}:${server.port}`]) {
+        this.pendingConnections.delete(key);
+        this.cancelPendingConnection.get(key)?.();
+      }
     }
     // Clear reconnection state
     this.reconnectionAttempts.delete(serverId);
@@ -1217,6 +1238,7 @@ export class IRCClient implements IRCClientContext {
       this.reconnectionAttempts.delete(serverId);
       this.reconnectionTimeouts.delete(serverId);
     } catch (error) {
+      if (error instanceof ConnectionClosedError) return;
       console.log(`Reconnection failed for server ${serverId}:`, error);
       // Failed - try again
       this.startReconnection(
@@ -1236,7 +1258,37 @@ export class IRCClient implements IRCClientContext {
     return this.sockets.get(serverId)?.readyState === WebSocket.OPEN;
   }
 
+  // A reconnect reuses what we connected with, so a login saved during the
+  // session has to reach these too or the next reconnect comes back as a guest.
+  setSaslLogin(
+    serverId: string,
+    account: string,
+    storedPassword: string,
+  ): void {
+    const params = this.serverConnectParams.get(serverId);
+    if (params)
+      this.serverConnectParams.set(serverId, {
+        ...params,
+        saslAccountName: account,
+        saslPassword: storedPassword,
+      });
+    this.saslEnabled.set(serverId, true);
+    this.saslCredentials.set(serverId, {
+      username: account,
+      password: storedPassword,
+    });
+  }
+
   sendRaw(serverId: string, command: string): void {
+    if (/[\r\n\0]/.test(command)) {
+      console.warn(`Dropped a line with CR, LF or NUL for ${serverId}`);
+      this.triggerEvent("rawLine", {
+        serverId,
+        direction: "info",
+        line: `** dropped TX (line break or NUL): ${JSON.stringify(command)}`,
+      });
+      return;
+    }
     const socket = this.sockets.get(serverId);
     if (socket && socket.readyState === WebSocket.OPEN) {
       socket.send(command);
@@ -1312,11 +1364,12 @@ export class IRCClient implements IRCClientContext {
       this.pingTimers.delete(serverId);
     }
 
-    const pongTimeout = this.pongTimeouts.get(serverId);
-    if (pongTimeout) {
-      clearTimeout(pongTimeout);
-      this.pongTimeouts.delete(serverId);
-    }
+    this.clearPongTimeout(serverId);
+  }
+
+  clearPongTimeout(serverId: string): void {
+    clearTimeout(this.pongTimeouts.get(serverId));
+    this.pongTimeouts.delete(serverId);
   }
 
   isRateLimitError(message: string): boolean {
@@ -1331,9 +1384,15 @@ export class IRCClient implements IRCClientContext {
     return rateLimitPatterns.some((pattern) => pattern.test(message));
   }
 
-  joinChannel(serverId: string, typedName: string, key?: string): Channel {
+  joinChannel(
+    serverId: string,
+    typedName: string,
+    key?: string,
+    { deferHistory = false }: { deferHistory?: boolean } = {},
+  ): Channel {
     const channelName = this.withChannelPrefix(serverId, typedName);
     const joinLine = key ? `JOIN ${channelName} ${key}` : `JOIN ${channelName}`;
+    this.joinsDuringReady.get(serverId)?.add(channelName.toLowerCase());
     const server = this.servers.get(serverId);
     if (server) {
       const existing = server.channels.find((c) => c.name === channelName);
@@ -1351,6 +1410,7 @@ export class IRCClient implements IRCClientContext {
       this.sendRaw(serverId, joinLine);
 
       const wantsChathistory = this.hasChathistory(serverId);
+      const historyDeferred = wantsChathistory && deferHistory;
 
       const channel: Channel = {
         id: generateDeterministicId(serverId, channelName),
@@ -1365,11 +1425,11 @@ export class IRCClient implements IRCClientContext {
         isLoadingHistory: wantsChathistory,
         hasMoreHistory: wantsChathistory,
         needsWhoRequest: true,
-        chathistoryRequested: wantsChathistory,
+        chathistoryRequested: wantsChathistory && !historyDeferred,
       };
       server.channels.push(channel);
 
-      if (!this.loadHistoryOrMembers(serverId, channelName))
+      if (!historyDeferred && !this.loadHistoryOrMembers(serverId, channelName))
         channel.needsWhoRequest = false;
 
       return channel;
@@ -1536,16 +1596,31 @@ export class IRCClient implements IRCClientContext {
     content: string,
   ): void {
     // Send a whisper with both the ratified and draft channel-context tags for backwards compat
-    this.sendRaw(
-      serverId,
-      `@+channel-context=${channelName};+draft/channel-context=${channelName} PRIVMSG ${targetUser} :${content}`,
-    );
+    const tags = formatTags({
+      "+channel-context": channelName,
+      "+draft/channel-context": channelName,
+    });
+    this.sendPrivmsgLines(serverId, targetUser, content, tags);
+  }
+
+  sendPrivmsgLines(
+    serverId: string,
+    target: string,
+    text: string,
+    tags = "",
+  ): void {
+    for (const line of text.split(/[\r\n]+/)) {
+      if (line) this.sendRaw(serverId, `${tags}PRIVMSG ${target} :${line}`);
+    }
   }
 
   setTopic(serverId: string, channelName: string, topic: string): void {
     // Send TOPIC command to set the channel topic
     // Format: TOPIC #channel :New topic text
-    this.sendRaw(serverId, `TOPIC ${channelName} :${topic}`);
+    this.sendRaw(
+      serverId,
+      `TOPIC ${channelName} :${topic.replace(/[\r\n]+/g, " ")}`,
+    );
   }
 
   getTopic(serverId: string, channelName: string): void {
@@ -1640,7 +1715,7 @@ export class IRCClient implements IRCClientContext {
     email: string,
     password: string,
   ): void {
-    this.sendRaw(serverId, `REGISTER ${account} ${email} ${password}`);
+    this.sendRaw(serverId, `REGISTER ${account} ${email} :${password}`);
   }
 
   verifyAccount(serverId: string, account: string, code: string): void {
@@ -2040,16 +2115,14 @@ export class IRCClient implements IRCClientContext {
   }
 
   private handleMessage(data: string, serverId: string): void {
-    const lines = data.split("\r\n");
-    for (let line of lines) {
+    // We end a line at any CR or LF so no parsed parameter carries one into a line we send.
+    const lines = data.split(/[\r\n]+/);
+    for (const line of lines) {
       let mtags: Record<string, string> | undefined;
       let source: string;
       const parv: string[] = [];
       let i = 0;
       let l: string[];
-      // We strip only line endings, since a multiline-concat part keeps its
-      // trailing space and trimming it would glue two words together.
-      line = line.replace(/^[\r\n]+|[\r\n]+$/g, "");
 
       // Skip empty lines
       if (!line) continue;
@@ -2152,44 +2225,50 @@ export class IRCClient implements IRCClientContext {
 
   // Lines from local history go through the same parser and handlers as
   // lines from the socket.
+  receiveFromSocket(serverId: string, received: unknown): void {
+    const data =
+      typeof received === "string" ? received : String(received ?? "");
+    for (const line of data.split(/\r?\n/)) {
+      if (line.length === 0) continue;
+      this.triggerEvent("rawLine", { serverId, direction: "rx", line });
+    }
+    // A server that paces our commands answers a PING late, so we take any line it sends as proof the link is alive.
+    this.clearPongTimeout(serverId);
+    this.handleMessage(data, serverId);
+  }
+
   replayLines(serverId: string, lines: string[]): void {
     this.handleMessage(lines.join("\r\n"), serverId);
   }
 
   onCapLs(serverId: string, cliCaps: string, isFinal: boolean): void {
     let accumulated = this.capLsAccumulated.get(serverId);
+    const isFirstLine = !accumulated;
     if (!accumulated) {
       accumulated = new Set();
       this.capLsAccumulated.set(serverId, accumulated);
     }
 
-    const caps = cliCaps.split(" ");
-    for (const c of caps) {
+    const values: Record<string, string> = {};
+    for (const c of cliCaps.split(" ")) {
+      if (!c) continue;
       const { cap, value } = splitCapToken(c);
       accumulated.add(cap);
-      if (value) {
-        const server = this.servers.get(serverId);
-        if (server) {
-          server.capabilityValues = {
-            ...(server.capabilityValues ?? {}),
-            [cap]: value,
-          };
-        }
-      }
+      if (value) values[cap] = value;
       if (cap === "sasl" && value) {
         const mechanisms = value.split(",");
         this.saslMechanisms.set(serverId, mechanisms);
       }
-      // Handle informational unrealircd.org/link-security capability
-      if (cap === "unrealircd.org/link-security" && value) {
-        const linkSecurityValue = Number.parseInt(value, 10) || 0;
-        // Trigger event with the link security value so the store can handle it
-        this.triggerEvent("CAP LS", {
-          serverId,
-          cliCaps: `unrealircd.org/link-security=${linkSecurityValue}`,
-        });
-      }
     }
+    // Each negotiation lists every cap again, so values from an earlier
+    // connection never outlive it.
+    const server = this.servers.get(serverId);
+    if (server)
+      server.capabilityValues = {
+        ...(isFirstLine ? {} : server.capabilityValues),
+        ...values,
+      };
+    this.triggerEvent("CAP LS", { serverId, values, isFirstLine });
 
     if (isFinal) {
       // Now request the caps we want from the accumulated list

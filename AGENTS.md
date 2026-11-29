@@ -41,7 +41,7 @@ CI does not run these, so run them yourself when the change touches them:
 ## Nix
 
 - **`nix develop`** — full dev environment (Node 22 + Tauri Linux deps + rustup). Linux only (`x86_64`/`aarch64`).
-- **`nix build .#obby`** — produces `result/bin/Obby`. When `package-lock.json` changes, run `nix run .#update-npm-deps-hash` if you have Nix locally; otherwise `update-linux-nix` in [`publish.yaml`](.github/workflows/publish.yaml) syncs the hash to `main` on version tags.
+- **`nix build .#obby`** — produces `result/bin/Obby`. Nix reads the npm dependencies straight from `package-lock.json`, so a lockfile change needs no Nix edit.
 - Details: [BUILD.md — Nix (flake)](BUILD.md#nix-flake)
 
 ---
@@ -74,8 +74,10 @@ Desktop auto-update (macOS/Windows/Linux) is done with the **Tauri updater plugi
   `tauri.conf.json`; the **private** key + password are CI secrets
   (`TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`) — never commit them.
 - CrabNebula release CI uses `crabnebula-dev/cloud-release` with `CN_API_KEY` as a **repository**
-  secret (environment secrets leak as plaintext in logs). Pin every third-party action to a full
-  commit SHA, as `publish.yaml` already does.
+  secret (environment secrets leak as plaintext in logs).
+- Workflows reference actions by tag, and `.github/workflows/actions.lock` pins each one to a
+  commit. Run `gh actions-lock` after adding a workflow or changing a `uses:` line; CI runs
+  `gh actions-lock --verify`.
 
 Restart-to-update flow lives in the frontend: `check()` → `downloadAndInstall()` → `relaunch()`
 (`@tauri-apps/plugin-updater` + `@tauri-apps/plugin-process`). Gate all of it behind `isTauriDesktop()`
