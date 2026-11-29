@@ -10,6 +10,11 @@ describe("IRCClient line safety", () => {
     send = vi.fn();
     // biome-ignore lint/suspicious/noExplicitAny: give the client an open socket without connecting
     (client as any).sockets.set("s1", { readyState: WebSocket.OPEN, send });
+    // biome-ignore lint/suspicious/noExplicitAny: a minimal server that ACKed message-tags
+    client.servers.set("s1", {
+      id: "s1",
+      capabilities: ["message-tags"],
+    } as any);
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
 

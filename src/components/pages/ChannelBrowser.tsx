@@ -211,8 +211,8 @@ const ChannelBrowser: React.FC<ChannelBrowserProps> = ({
 
   const fetchMetadataForChannels = useCallback(
     (names: string[]) => {
-      if (!serverSupportsMetadata(serverId)) return;
       const state = useStore.getState();
+      if (!serverSupportsMetadata(state, serverId)) return;
       const now = Date.now();
       const toFetch = names.filter((name) => {
         const cached = state.channelMetadataCache[serverId]?.[name];
