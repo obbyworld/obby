@@ -45,6 +45,7 @@ import {
   emojiClickValue,
   packEntriesForPicker,
 } from "../../lib/customEmojiPicker";
+import { requestTiltAccess } from "../../lib/deviceRotation";
 import {
   buildMediaDescriptor,
   CIPHERTEXT_EXTENSION,
@@ -60,6 +61,7 @@ import { locationSharingSupported } from "../../lib/geolocation";
 import { findMessageRow } from "../../lib/highlightRow";
 import ircClient from "../../lib/ircClient";
 import { parseIrcUrl } from "../../lib/ircUrlParser";
+import { replyTags, serverFilehosts } from "../../lib/ircUtils";
 import { listDevices, screenCaptureSupported } from "../../lib/mediaDevices";
 import {
   describeUploadFailure,
@@ -574,10 +576,11 @@ export const ChatArea: React.FC<{
       "draft/emoji"
     ]?.value;
   }, [servers, selectedServerId, selectedChannelId]);
-  const { shortcodes: customEmojiShortcodes } = useEmojiResolver([
-    channelEmojiPackUrl,
-    networkEmojiPackUrl,
-  ]);
+  const { shortcodes: customEmojiShortcodes } = useEmojiResolver(
+    [channelEmojiPackUrl, networkEmojiPackUrl],
+    serverFilehosts(servers.find((s) => s.id === selectedServerId)),
+    globalSettings.mediaVisibilityLevel,
+  );
   const pickerCustomEmojis = useMemo(
     () => packEntriesForPicker(customEmojiShortcodes),
     [customEmojiShortcodes],
@@ -757,6 +760,8 @@ export const ChatArea: React.FC<{
   // browser's own screen capture is gated on.
   const canRecordRegion =
     canUpload && regionRecordingReady && extensionAllowed("mp4");
+  const hasAttachActions =
+    canUpload || gifProviders.length > 0 || canShareLocation;
 
   useEffect(() => {
     void regionRecordingSupported().then(setRegionRecordingReady);
@@ -1525,12 +1530,11 @@ export const ChatArea: React.FC<{
           line,
         ) !== "none";
       if (!encrypted) {
-        const replyTags = replyTo?.msgid
-          ? `@+reply=${replyTo.msgid};+draft/reply=${replyTo.msgid} `
-          : "";
-        ircClient.sendRaw(
+        ircClient.sendPrivmsgLines(
           selectedServerId,
-          `${replyTags}PRIVMSG ${target} :${line}`,
+          target,
+          line,
+          replyTags(replyTo?.msgid),
         );
         if (selectedPrivateChat && currentUser) {
           showOwnPrivateMessage(
@@ -2425,18 +2429,20 @@ export const ChatArea: React.FC<{
                 {/* We align to the bottom so the buttons stay beside the last line while the box grows. */}
                 <div
                   data-composer
-                  className="relative flex flex-nowrap items-end pr-2"
+                  className={`relative flex flex-nowrap items-end pr-2 ${hasAttachActions ? "" : "pl-3"}`}
                 >
-                  <button
-                    ref={plusButtonRef}
-                    aria-label={t`Attach`}
-                    aria-haspopup="menu"
-                    aria-expanded={showPlusMenu}
-                    className="flex h-[52px] w-11 shrink-0 items-center justify-center text-discord-text-muted hover:text-discord-text-normal"
-                    onClick={() => setShowPlusMenu((prev) => !prev)}
-                  >
-                    <FaPlus />
-                  </button>
+                  {hasAttachActions && (
+                    <button
+                      ref={plusButtonRef}
+                      aria-label={t`Attach`}
+                      aria-haspopup="menu"
+                      aria-expanded={showPlusMenu}
+                      className="flex h-[52px] w-11 shrink-0 items-center justify-center text-discord-text-muted hover:text-discord-text-normal"
+                      onClick={() => setShowPlusMenu((prev) => !prev)}
+                    >
+                      <FaPlus />
+                    </button>
+                  )}
 
                   <div className="flex min-w-0 flex-1 flex-wrap items-center">
                     {invocation && (
@@ -2571,7 +2577,10 @@ export const ChatArea: React.FC<{
                     divider: !canRecordAudio && canRecordVideo,
                     icon: <FaCamera />,
                     label: <Trans>Take Photo or Video</Trans>,
-                    onClick: () => setIsCameraOpen(true),
+                    onClick: () => {
+                      requestTiltAccess();
+                      setIsCameraOpen(true);
+                    },
                   },
                   {
                     id: "record-region",

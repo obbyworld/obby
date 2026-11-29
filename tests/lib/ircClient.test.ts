@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
+import { ConnectionClosedError } from "../../src/lib/irc/IRCClient";
 import { IRCClient } from "../../src/lib/ircClient";
 import type { Server } from "../../src/types";
 
@@ -252,6 +253,38 @@ describe("IRCClient", () => {
       expect(onServerError).not.toHaveBeenCalled();
     });
 
+    test("keeps reading the new socket after a late error from the dropped one", async () => {
+      vi.useFakeTimers();
+      const dead = new MockWebSocket("ws://irc.example.com:443");
+      const fresh = new MockWebSocket("ws://irc.example.com:443");
+      MockWebSocketSpy.mockImplementationOnce(
+        returnsSocket(dead),
+      ).mockImplementationOnce(returnsSocket(fresh));
+      const connect = (serverId?: string) =>
+        client.connect(
+          "Test Server",
+          "irc.example.com",
+          443,
+          "testuser",
+          undefined,
+          undefined,
+          undefined,
+          serverId,
+        );
+      const first = connect();
+      dead.simulateOpen();
+      const server = await first;
+      dead.onclose?.(new CloseEvent("close"));
+
+      connect(server.id);
+      dead.onerror?.(new Event("error"));
+      fresh.simulateOpen();
+      fresh.simulateMessage(":irc.example.com CAP * LS :multi-prefix\r\n");
+
+      expect(fresh.sentMessages).toContain("CAP REQ :multi-prefix");
+      vi.useRealTimers();
+    });
+
     test.skip("should handle connection errors", async () => {
       vi.useFakeTimers();
 
@@ -313,6 +346,29 @@ describe("IRCClient", () => {
 
       // Should not have created a new WebSocket
       expect(MockWebSocketSpy).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("disconnect", () => {
+    test("closes a socket that is still opening without sending QUIT", async () => {
+      Object.assign(MockWebSocketSpy, { CONNECTING: 0, OPEN: 1, CLOSED: 3 });
+      const mockSocket = new MockWebSocket("ws://irc.example.com:443");
+      MockWebSocketSpy.mockImplementation(returnsSocket(mockSocket));
+      const connecting = client.connect(
+        "Test Server",
+        "irc.example.com",
+        443,
+        "testuser",
+      );
+      const [server] = client.getServers();
+      expect(mockSocket.readyState).toBe(WebSocket.CONNECTING);
+
+      client.removeServer(server.id);
+
+      expect(mockSocket.sentMessages).toEqual([]);
+      expect(mockSocket.readyState).toBe(WebSocket.CLOSED);
+      expect(client.getServers()).toHaveLength(0);
+      await expect(connecting).rejects.toBeInstanceOf(ConnectionClosedError);
     });
   });
 
