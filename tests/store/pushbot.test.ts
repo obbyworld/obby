@@ -1,6 +1,15 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  type MockInstance,
+  vi,
+} from "vitest";
 import ircClient from "../../src/lib/ircClient";
 import useStore from "../../src/store";
+import { queryBotCommands } from "../../src/store/handlers/pushbot";
 
 function setupServer() {
   useStore.setState({
@@ -190,5 +199,69 @@ describe("pushbot store handler", () => {
     const server = useStore.getState().servers[0];
     expect(server.bots?.weather).toBeUndefined();
     expect(server.botCommands?.weather).toBeUndefined();
+  });
+});
+
+describe("bot command discovery", () => {
+  let sendRaw: MockInstance<typeof ircClient.sendRaw>;
+  let denied: MockInstance<typeof ircClient.clientTagDenied>;
+
+  const queries = () => sendRaw.mock.calls.map(([, line]) => line);
+  const disconnect = () =>
+    ircClient.triggerEvent("connectionStateChange", {
+      serverId: "srv-1",
+      connectionState: "disconnected",
+    });
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    setupServer();
+    vi.spyOn(ircClient, "hasCapability").mockReturnValue(true);
+    denied = vi.spyOn(ircClient, "clientTagDenied").mockReturnValue(false);
+    sendRaw = vi.spyOn(ircClient, "sendRaw").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    disconnect();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it("paces queries and asks each bot once per connection", () => {
+    for (const nick of ["a", "b", "c", "d", "e", "E", "a"])
+      queryBotCommands("srv-1", nick);
+    expect(queries()).toEqual([]);
+    vi.advanceTimersByTime(0);
+    expect(queries()).toHaveLength(4);
+    vi.advanceTimersByTime(1000);
+    expect(queries()).toEqual([
+      "@+draft/bot-cmds-query TAGMSG a",
+      "@+draft/bot-cmds-query TAGMSG b",
+      "@+draft/bot-cmds-query TAGMSG c",
+      "@+draft/bot-cmds-query TAGMSG d",
+      "@+draft/bot-cmds-query TAGMSG e",
+    ]);
+    vi.advanceTimersByTime(5000);
+    expect(queries()).toHaveLength(5);
+  });
+
+  it("drops queued queries on disconnect and asks again on the next connection", () => {
+    for (const nick of ["a", "b", "c", "d", "e"])
+      queryBotCommands("srv-1", nick);
+    vi.advanceTimersByTime(0);
+    disconnect();
+    vi.advanceTimersByTime(5000);
+    expect(queries()).toHaveLength(4);
+    queryBotCommands("srv-1", "e");
+    vi.advanceTimersByTime(0);
+    expect(queries().at(-1)).toBe("@+draft/bot-cmds-query TAGMSG e");
+  });
+
+  it("sends no query while the server denies the tag", () => {
+    denied.mockReturnValue(true);
+    queryBotCommands("srv-1", "Weather");
+    vi.advanceTimersByTime(5000);
+    expect(sendRaw).not.toHaveBeenCalled();
+    expect(denied).toHaveBeenCalledWith("srv-1", "draft/bot-cmds-query");
   });
 });

@@ -20,6 +20,9 @@ import {
 import type { BotCommand, PushBotInfo } from "../../types";
 import { isHistoryEvent } from "../helpers";
 import useStore, { type AppState } from "../index";
+import { sendPaced } from "../pacedRequests";
+
+const queriedBots = new Map<string, Set<string>>();
 
 function decodeB64Json(value: string): unknown | null {
   try {
@@ -169,6 +172,10 @@ export function registerPushBotHandlers(store: StoreApi<AppState>): void {
     }
   });
 
+  ircClient.on("connectionStateChange", ({ serverId }) => {
+    queriedBots.delete(serverId);
+  });
+
   ircClient.on("TAGMSG", (response) => {
     const { serverId, sender, mtags } = response;
     if (!mtags || isHistoryEvent(store.getState(), serverId, mtags)) return;
@@ -229,6 +236,7 @@ export function registerPushBotHandlers(store: StoreApi<AppState>): void {
     }
 
     if (mtags["+draft/bot-cmds-changed"]) {
+      queriedBots.get(serverId)?.delete(botNick);
       store.setState((state) => ({
         servers: state.servers.map((s) => {
           if (s.id !== serverId || !s.botCommands) return s;
@@ -320,9 +328,24 @@ export function registerPushBotHandlers(store: StoreApi<AppState>): void {
   });
 }
 
-/** Send a +draft/bot-cmds-query TAGMSG to <botNick> (the tag is valueless). */
+/** Queue one +draft/bot-cmds-query TAGMSG to <botNick> per connection (the tag is valueless). */
 export function queryBotCommands(serverId: string, botNick: string): void {
-  ircClient.sendRaw(serverId, `@+draft/bot-cmds-query TAGMSG ${botNick}`);
+  if (
+    !ircClient.hasCapability(serverId, "draft/bot-cmds") ||
+    ircClient.clientTagDenied(serverId, "draft/bot-cmds-query")
+  )
+    return;
+  const nick = botNick.toLowerCase();
+  let queried = queriedBots.get(serverId);
+  if (!queried) {
+    queried = new Set();
+    queriedBots.set(serverId, queried);
+  }
+  if (queried.has(nick)) return;
+  queried.add(nick);
+  sendPaced(serverId, `bot-cmds-query ${nick}`, () =>
+    ircClient.sendRaw(serverId, `@+draft/bot-cmds-query TAGMSG ${botNick}`),
+  );
 }
 
 /**
