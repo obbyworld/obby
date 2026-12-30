@@ -231,7 +231,7 @@ describe("readyProcessedServers — reconnect guard", () => {
     );
   });
 
-  it("asks a rejoined channel for no history on a server without it", () => {
+  it("asks who is in a rejoined channel on a server without history", () => {
     vi.useFakeTimers();
     vi.spyOn(storage.servers, "load").mockReturnValue([
       {
@@ -250,8 +250,12 @@ describe("readyProcessedServers — reconnect guard", () => {
       serverName: "TestServer",
       nickname: "me",
     });
-    vi.advanceTimersByTime(50);
+    vi.advanceTimersByTime(51);
 
+    expect(sendRaw).toHaveBeenCalledWith(
+      "srv-1",
+      expect.stringMatching(/^WHO #test /),
+    );
     expect(sendRaw).not.toHaveBeenCalledWith(
       "srv-1",
       expect.stringMatching(/^CHATHISTORY LATEST/),

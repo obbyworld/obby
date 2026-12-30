@@ -43,6 +43,7 @@ import ircClient from "../../lib/ircClient";
 import { serverFilehosts } from "../../lib/ircUtils";
 import { canShowAvatarUrl, mediaLevelToSettings } from "../../lib/mediaUtils";
 import { isTauriDesktop, isTauriMobile } from "../../lib/platformUtils";
+import { arePluginsSupported } from "../../lib/plugins/manager";
 import { getLiveVoiceCalls, subscribeLiveVoiceCalls } from "../../lib/voice";
 import useStore, { type AppState } from "../../store";
 import { useChannelFolders } from "../../store/channelFolders";
@@ -560,22 +561,24 @@ export const ChannelList: React.FC = () => {
                 [undefined, <Trans key="discover">Discover</Trans>],
                 ["plugins", <Trans key="plugins">Plugins</Trans>],
               ] as const
-            ).map(([view, label]) => (
-              <button
-                type="button"
-                key={view ?? "discover"}
-                className={`
+            )
+              .filter(([view]) => view !== "plugins" || arePluginsSupported())
+              .map(([view, label]) => (
+                <button
+                  type="button"
+                  key={view ?? "discover"}
+                  className={`
                   w-full text-left px-2 py-1 mb-1 rounded flex items-center gap-2 cursor-pointer
                   ${homeView === view ? "bg-discord-dark-400 text-white" : hoverSubtle}
                 `}
-                onClick={() => {
-                  setHomeView(view);
-                  selectChannel(null, { navigate: true });
-                }}
-              >
-                {label}
-              </button>
-            ))}
+                  onClick={() => {
+                    setHomeView(view);
+                    selectChannel(null, { navigate: true });
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
           </div>
         )}
 

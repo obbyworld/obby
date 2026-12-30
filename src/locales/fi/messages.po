@@ -456,6 +456,7 @@ msgstr "Toiminta"
 
 #: src/components/pages/TwoFactorPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/settings/CustomMentionsField.tsx
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Add"
@@ -510,6 +511,11 @@ msgstr "Lisää poikkeus"
 msgid "Add exception mask (e.g., nick!*@*, *!*@host.com)"
 msgstr "Lisää poikkeusmaski (esim. nick!*@*, *!*@host.com)"
 
+#: src/components/ui/PluginsScreen.tsx
+#: src/components/ui/PluginsScreen.tsx
+msgid "Add from a GitHub address"
+msgstr "Lisää GitHub-osoitteesta"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add invitation"
 msgstr "Lisää kutsu"
@@ -521,6 +527,14 @@ msgstr "Lisää kutsumask (esim. nick!*@*, *!*@host.com)"
 #: src/components/ui/AddServerModal.tsx
 msgid "Add IRC Server"
 msgstr "Lisää IRC-palvelin"
+
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Lisätä kohteita jäsenvalikkoon"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Lisätä oman sivunsa"
 
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +564,10 @@ msgstr "Lisää säännöt, jotka määrittävät seurattavan toiminnan ja toime
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Lisää palvelin"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Lisätä vinokomentoja"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -699,6 +717,22 @@ msgstr "Haluatko varmasti poistaa tämän viestin? Tätä toimintoa ei voi kumot
 msgid "Ask a channel operator to change this list."
 msgstr "Pyydä kanavan operaattoria muuttamaan tätä listaa."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author for a smaller plugin, this one is over 2 MB"
+msgstr "Pyydä tekijältä pienempää lisäosaa, tämä on yli 2 MB"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix \"{detail}\" in obby-plugin.json"
+msgstr "Pyydä tekijää korjaamaan ”{detail}” tiedostossa obby-plugin.json"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix {detail}, it is not valid JSON"
+msgstr "Pyydä tekijää korjaamaan {detail}, se ei ole kelvollista JSON-muotoa"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix the plugin list in obby-plugins.json"
+msgstr "Pyydä tekijää korjaamaan lisäosaluettelo tiedostossa obby-plugins.json"
+
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "Ask the server admin to advertise a backend URL (draft/authtoken or obby.world/FILEHOST) to manage packs."
 msgstr "Pyydä palvelimen ylläpitäjää ilmoittamaan taustajärjestelmän URL-osoite (draft/authtoken tai obby.world/FILEHOST) pakettien hallintaa varten."
@@ -783,6 +817,10 @@ msgstr "Tunnistaudu automaattisesti operaattoriksi yhdistäessä"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Automatically switch to single line for short messages"
 msgstr "Vaihda automaattisesti yksiriviseen lyhyille viesteille"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Available"
+msgstr "Saatavilla"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 #: src/lib/settings/definitions/allSettings.ts
@@ -948,10 +986,6 @@ msgstr "Botti"
 msgid "BOT"
 msgstr "BOT"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Bot Builder"
-msgstr "Bottirakentaja"
-
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
 msgstr "Botin komennot"
@@ -990,8 +1024,8 @@ msgstr "Selain ei tue WebAuthnia"
 msgid "Browsers only reveal your speakers once you have allowed access to a microphone or camera. Nothing is recorded."
 msgstr "Selaimet paljastavat kaiuttimesi vasta, kun olet sallinut mikrofonin tai kameran käytön. Mitään ei tallenneta."
 
-#. placeholder {0}: plugin.author
-#: src/components/ui/PluginsScreen.tsx
+#. placeholder {0}: plugin.manifest.author
+#: src/components/ui/plugins/PluginSummary.tsx
 msgid "by {0}"
 msgstr "tekijä {0}"
 
@@ -1029,6 +1063,7 @@ msgstr "Viimeistä 2FA-tunnistetta ei voi poistaa"
 #: src/components/ui/InviteUserModal.tsx
 #: src/components/ui/LocationShareModal.tsx
 #: src/components/ui/ModerationModal.tsx
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/RegionSelectOverlay.tsx
 #: src/components/ui/RemoveServerConfirmModal.tsx
 #: src/components/ui/settings/HistoryUsageField.tsx
@@ -1188,10 +1223,6 @@ msgstr "Kanavan ominaisuudet"
 msgid "Channel settings"
 msgstr "Kanava-asetukset"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Channel Stats"
-msgstr "Kanavatilastot"
-
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
 msgstr "Kanava, jolle liitytään (#nimi)"
@@ -1228,9 +1259,25 @@ msgstr "Keskustelu"
 msgid "Chats and networks"
 msgstr "Keskustelut ja verkot"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check the address, that repo has no Obby plugin"
+msgstr "Tarkista osoite, tässä repositoriossa ei ole Obby-lisäosaa"
+
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Tarkista koodi ja yritä uudelleen"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your connection and try again, GitHub did not answer"
+msgstr "Tarkista yhteytesi ja yritä uudelleen, GitHub ei vastannut"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your free disk space and try again, Obby could not save this plugin"
+msgstr "Tarkista vapaa levytila ja yritä uudelleen, Obby ei voinut tallentaa tätä lisäosaa"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Tarkista vapaa levytila ja yritä uudelleen. Obby ei voinut tallentaa tätä muutosta lisäosiisi."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1413,10 +1460,6 @@ msgstr "Koodi"
 msgid "Code accepted."
 msgstr "Koodi hyväksytty."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Code Snippets"
-msgstr "Koodinpätkät"
-
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1440,9 +1483,9 @@ msgstr "Väri"
 msgid "Color & Formatting"
 msgstr "Väri ja muotoilu"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Coming soon"
-msgstr "Tulossa pian"
+#: src/components/chat/completionProviders.tsx
+msgid "Command from a plugin"
+msgstr "Lisäosan komento"
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1913,10 +1956,6 @@ msgstr "Kuvaus (valinnainen, esim. \"Beta-testaajat Q3\")"
 msgid "Description (optional)"
 msgstr "Kuvaus (valinnainen)"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Design your own colors and share them as themes."
-msgstr "Suunnittele omat värisi ja jaa ne teemoina."
-
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
 msgid "Device names are hidden until you allow camera access."
@@ -2279,6 +2318,10 @@ msgstr "Anna kanavan nimi kanavakohtaisia paketteja varten."
 msgid "Enter a channel to send users to when they cannot join this one. Leave empty to disable."
 msgstr "Anna kanava, jolle käyttäjät ohjataan, kun he eivät voi liittyä tähän kanavaan. Jätä tyhjäksi poistaaksesi käytöstä."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Enter a GitHub address, such as github.com/name/repo"
+msgstr "Anna GitHub-osoite, esimerkiksi github.com/name/repo"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Enter a name with any spaces, emoji, or symbols. IRC commands still use the real name ({channelName})."
 msgstr "Kirjoita nimi, jossa voi olla välilyöntejä, emojeita tai symboleita. IRC-komennot käyttävät edelleen todellista nimeä ({channelName})."
@@ -2403,13 +2446,13 @@ msgstr "Syötä kutsuttavan käyttäjänimi"
 msgid "Enter your account name. We'll email a 6-digit recovery code to the verified address on file."
 msgstr "Anna tilisi nimi. Lähetämme 6-numeroisen palautuskoodin tilille merkittyyn vahvistettuun osoitteeseen."
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Errors"
+msgstr "Virheet"
+
 #: src/components/ui/QuickActions.tsx
 msgid "esc to close"
 msgstr "esc sulkeaksesi"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Event Planner"
-msgstr "Tapahtumasuunnittelija"
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2661,10 +2704,6 @@ msgstr "Yleiset"
 msgid "General Support Channel"
 msgstr "Yleinen tukikanava"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Get notified when someone says the words you follow."
-msgstr "Saat ilmoituksen, kun joku sanoo seuraamasi sanat."
-
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
 msgstr "GIF"
@@ -2842,9 +2881,15 @@ msgstr "Syöte"
 msgid "Insert emoji"
 msgstr "Lisää emoji"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Install"
 msgstr "Asenna"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Install {0}?"
+msgstr "Asennetaanko {0}?"
 
 #: src/components/ui/settings/PushMethodField.tsx
 msgid "Install a UnifiedPush app first"
@@ -2853,6 +2898,10 @@ msgstr "Asenna ensin UnifiedPush-sovellus"
 #: src/components/ui/UpdateModal.tsx
 msgid "Install and restart"
 msgstr "Asenna ja käynnistä uudelleen"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Installed"
+msgstr "Asennetut"
 
 #: src/lib/settings/registry.ts
 msgid "Invalid format"
@@ -2937,6 +2986,22 @@ msgstr "IRC-palvelimet:"
 msgid "is now known as **{newNick}**"
 msgstr "on nyt tunnettu nimellä **{newNick}**"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It can"
+msgstr "Se voi"
+
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "It can read messages and send them on to other people."
+msgstr "Se voi lukea viestejä ja lähettää niitä eteenpäin muille."
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It now also wants to"
+msgstr "Nyt se haluaa myös"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Its script never starts the plugin"
+msgstr "Sen komentosarja ei koskaan käynnistä lisäosaa"
+
 #: src/components/message/JsonLogMessage.tsx
 #: src/components/pages/ChannelBrowser.tsx
 #: src/components/ui/ChannelKeyModal.tsx
@@ -3017,14 +3082,14 @@ msgstr "Pidä Obby auki saadaksesi ilmoituksia"
 msgid "Keep the channel after everyone leaves. Only IRCops can set this."
 msgstr "Pidä kanava, kun kaikki ovat poistuneet. Vain IRCopit voivat asettaa tämän."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Keyword Alerts"
-msgstr "Avainsanahälytykset"
-
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Poista käyttäjä"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Poistaa käyttäjiä, antaa porttikieltoja, varoittaa ja muuttaa tiloja nimissäsi"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3134,10 +3199,6 @@ msgstr "Yhdistä palvelulla {0}"
 msgid "Live"
 msgstr "Live"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Live Translate"
-msgstr "Livekäännös"
-
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
 msgstr "Lataa lisää tuloksia"
@@ -3219,10 +3280,6 @@ msgstr "Heikko linkkiturvallisuus (taso {securityLevel})"
 #: src/components/voice/VoiceDock.tsx
 msgid "Lower hand"
 msgstr "Laske käsi"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Make simple bots that answer commands, with no code."
-msgstr "Tee yksinkertaisia botteja, jotka vastaavat komentoihin, ilman koodia."
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -3835,6 +3892,11 @@ msgstr "Ei vielä ylävirtaverkkoja."
 msgid "No viewers yet."
 msgstr "Ei katsojia vielä."
 
+#. placeholder {0}: source.repo
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Nobody reviewed this plugin. Install it only if you trust {0}."
+msgstr "Kukaan ei ole tarkastanut tätä lisäosaa. Asenna se vain, jos luotat tekijään {0}."
+
 #: src/components/layout/VoiceChannelView.tsx
 msgid "Nobody's here. Ask someone to /join {channelName}."
 msgstr "Täällä ei ole ketään. Pyydä jotakuta kirjoittamaan /join {channelName}."
@@ -3904,7 +3966,24 @@ msgstr "Obby"
 msgid "Obby - Bringing IRC to the future"
 msgstr "Obby – IRC:n tulevaisuuteen"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby could not open the data it saved"
+msgstr "Obby ei voinut avata tallentamiaan tietoja"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it did not answer"
+msgstr "Obby pysäytti sen, koska se ei vastannut"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it made too many calls"
+msgstr "Obby pysäytti sen, koska se teki liian monta kutsua"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it sent an invalid message"
+msgstr "Obby pysäytti sen, koska se lähetti virheellisen viestin"
+
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 msgid "Off"
 msgstr "Pois"
 
@@ -3926,6 +4005,10 @@ msgstr "OK"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "on"
 msgstr "päälle"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "One per line"
+msgstr "Yksi riviä kohden"
 
 #: src/components/layout/ChatHeader.tsx
 #: src/components/layout/MemberList.tsx
@@ -4131,10 +4214,6 @@ msgstr "Salasana päivitetty. Voit nyt kirjautua sisään."
 msgid "Passwords don't match."
 msgstr "Salasanat eivät täsmää."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Liitä koodia syntaksikorostuksella ja rivinumeroilla."
-
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
 msgstr "Malli on jo olemassa"
@@ -4178,6 +4257,10 @@ msgstr "Pysyvä"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Permanent channel (+P)"
 msgstr "Pysyvä kanava (+P)"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Permissions"
+msgstr "Käyttöoikeudet"
 
 #: src/components/ui/CameraCaptureModal.tsx
 #: src/components/ui/CameraCaptureModal.tsx
@@ -4259,7 +4342,13 @@ msgstr "Syötä käyttäjänimi"
 msgid "Please wait..."
 msgstr "Odota hetki..."
 
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Lisäosa {name}: {0}"
+
 #: src/components/layout/ChannelList.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
 msgstr "Liitännäiset"
@@ -4422,9 +4511,13 @@ msgstr "reagoi tähän viestiin"
 msgid "Read all"
 msgstr "Lue kaikki"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Read every message in your own language."
-msgstr "Lue jokainen viesti omalla kielelläsi."
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Lukea viestejä kanavillasi"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Lukea saamiasi yksityisviestejä"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4575,6 +4668,8 @@ msgstr "Julkaisutiedot"
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 msgid "Remove"
 msgstr "Poista"
 
@@ -4582,6 +4677,11 @@ msgstr "Poista"
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Remove \"{0}\"? You will no longer be able to use it as a second factor."
 msgstr "Poistetaanko \"{0}\"? Et voi enää käyttää sitä toisena tekijänä."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Remove {0}?"
+msgstr "Poistetaanko {0}?"
 
 #: src/components/ui/ModerationModal.tsx
 msgid "Remove {username} from the channel"
@@ -4718,6 +4818,10 @@ msgstr "Säännöt"
 msgid "Run {name}?"
 msgstr "Suorita {name}?"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Run them in this tab"
+msgstr "Suorita ne tässä välilehdessä"
+
 #: src/components/ui/WorkflowStatusBadge.tsx
 #: src/components/ui/WorkflowStepRow.tsx
 msgid "running"
@@ -4789,10 +4893,6 @@ msgstr "Tallennetaan..."
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Scan this QR code with your authenticator app, then confirm with the 6-digit code it shows."
 msgstr "Skannaa tämä QR-koodi todennussovelluksellasi ja vahvista sen näyttämällä 6-numeroisella koodilla."
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Schedule meetups and remind the channel before they start."
-msgstr "Ajoita tapaamiset ja muistuta kanavaa ennen alkua."
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4907,6 +5007,14 @@ msgstr "Tietoturvaryhmät"
 msgid "Security Warning"
 msgstr "Tietoturvavaroitus"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "See all plugins"
+msgstr "Näytä kaikki lisäosat"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "See changes"
+msgstr "Näytä muutokset"
+
 #: src/components/layout/ChannelContextMenu.tsx
 #: src/components/layout/ChatHeader.tsx
 msgid "See channel info"
@@ -4922,9 +5030,9 @@ msgstr "Näytä profiili"
 msgid "See viewers"
 msgstr "Näytä katsojat"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "See who talks most and when your channel is busy."
-msgstr "Katso, kuka puhuu eniten ja milloin kanavasi on vilkkain."
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Nähdä verkkosi, kanavasi, jäsenet ja mitä he tekevät"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4981,6 +5089,10 @@ msgstr "Lähetä viesti"
 msgid "Send Message"
 msgstr "Lähetä viesti"
 
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Lähettää viestejä sekä liittyä kanaville ja poistua niiltä nimissäsi"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
 msgstr "Lähetä OPER yllä olevalla nimellä ja salasanalla nyt."
@@ -5012,6 +5124,10 @@ msgstr "Lähetetään"
 #: src/components/ui/PasswordRecoveryModal.tsx
 msgid "Sending…"
 msgstr "Lähetetään…"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Sent as you"
+msgstr "Lähetetty nimissäsi"
 
 #: src/components/ui/UploadProgressBar.tsx
 msgid "Sent unencrypted because OTR encrypts text only"
@@ -5174,6 +5290,7 @@ msgstr "Asetetaan…"
 
 #: src/components/pages/pageSections.tsx
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 #: src/components/ui/QuickActions/gotoResults.ts
 #: src/components/ui/QuickActions/pageTargets.ts
 #: src/components/ui/QuickActions/resultMeta.tsx
@@ -5231,6 +5348,10 @@ msgstr "Näytä kommentit ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Näytä botti-valikossa"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Näyttää omia rivejään keskusteluissasi"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5428,6 +5549,10 @@ msgstr "Lopeta suoratoisto"
 msgid "Stop video"
 msgstr "Pysäytä video"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Stopped"
+msgstr "Pysäytetty"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Stored passwords"
 msgstr "Tallennetut salasanat"
@@ -5553,9 +5678,9 @@ msgstr "Palvelin hylkäsi liittymisesi. Tarkista kanavan tilat ja yritä uudelle
 msgid "The user will receive an invitation to join {channelName}."
 msgstr "Käyttäjä saa kutsun liittyä kanavalle {channelName}."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Theme Studio"
-msgstr "Teemastudio"
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This also deletes everything the plugin saved."
+msgstr "Tämä poistaa myös kaiken, mitä lisäosa on tallentanut."
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."
@@ -5634,6 +5759,10 @@ msgstr "Tämä verkko"
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "This pack has no emoji yet. Add one above."
 msgstr "Tässä paketissa ei ole vielä emojeita. Lisää yksi yllä."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This plugin stopped. Turn it off and on to restart it."
+msgstr "Tämä lisäosa pysähtyi. Käynnistä se uudelleen poistamalla se käytöstä ja ottamalla se taas käyttöön."
 
 #: src/components/ui/BouncerNetworkDisconnectConfirmModal.tsx
 msgid "This removes the network from your soju bouncer. To use it again, you'll need to add it back."
@@ -5752,6 +5881,10 @@ msgstr "Luotetut lähteet"
 msgid "Try again"
 msgstr "Yritä uudelleen"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Try again in an hour, GitHub is limiting requests"
+msgstr "Yritä uudelleen tunnin kuluttua, GitHub rajoittaa pyyntöjä"
+
 #: src/lib/mediaUpload.ts
 msgid "Try the upload again."
 msgstr "Yritä lähetystä uudelleen."
@@ -5771,6 +5904,11 @@ msgstr "Sytytä taskulamppu"
 #: src/components/pages/SettingsPage.tsx
 msgid "Turn off media previews."
 msgstr "Poista mediaesikatselut käytöstä."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Turn on {0}"
+msgstr "Ota {0} käyttöön"
 
 #: src/components/ui/settings/HistoryUsageField.tsx
 msgid "Turn on Keep chat history to start saving"
@@ -5849,9 +5987,22 @@ msgstr "Irrota yksityiskeskustelu"
 msgid "Unpin this private message conversation"
 msgstr "Irrota tämä yksityisviestiketju"
 
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "unreviewed"
+msgstr "tarkastamaton"
+
 #: src/components/layout/BotPane.tsx
 msgid "Unsuspend"
 msgstr "Poista jäädytys"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update"
+msgstr "Päivitä"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update {0}?"
+msgstr "Päivitetäänkö {0}?"
 
 #: src/components/ui/UpdateModal.tsx
 msgid "Update available"
@@ -5860,6 +6011,15 @@ msgstr "Päivitys saatavilla"
 #: src/components/ui/UpdateModal.tsx
 msgid "Update failed. Please try again."
 msgstr "Päivitys epäonnistui. Yritä uudelleen."
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Update Obby to use this plugin"
+msgstr "Päivitä Obby, jotta voit käyttää tätä lisäosaa"
+
+#. placeholder {0}: update.manifest.version
+#: src/components/ui/PluginsScreen.tsx
+msgid "Update to {0}"
+msgstr "Päivitä versioon {0}"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Upload an image or enter a URL. Use {sizeToken} in the URL for dynamic sizing."
@@ -5909,6 +6069,10 @@ msgstr "Käytä suojattua websocket-porttia."
 #: src/components/pages/SettingsPage.tsx
 msgid "Use a server with IRCv3 METADATA to set your avatar, display name, and status."
 msgstr "Käytä IRCv3 METADATA -tukea palvelinta asettaaksesi profiilikuvan, näyttönimen ja tilan."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Use at most {listItems} lines of {listItem} characters to save this"
+msgstr "Käytä tallentaaksesi enintään {listItems} riviä, joissa on enintään {listItem} merkkiä"
 
 #: src/components/pages/RegisterAccountSection.tsx
 #: src/components/pages/ServerSettingsPage.tsx
@@ -6346,6 +6510,10 @@ msgstr "Viestisi käyttäjän {nick} kanssa on salattu. Nämä tiedostot ovat li
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your personal website"
 msgstr "Henkilökohtainen verkkosivustosi"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Your plugins run in another Obby tab."
+msgstr "Lisäosasi ovat käynnissä toisessa Obby-välilehdessä."
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your preferred color code"

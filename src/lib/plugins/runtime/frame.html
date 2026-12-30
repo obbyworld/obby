@@ -1,0 +1,16 @@
+<!doctype html>
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:"
+/>
+<script>
+  addEventListener("message", ({ source, data, ports }) => {
+    if (source !== parent) return;
+    const urlOf = (script) =>
+      URL.createObjectURL(new Blob([script], { type: "text/javascript" }));
+    new Worker(urlOf(data.runtime)).postMessage(
+      { codeUrl: urlOf(data.code), maxCallLength: data.maxCallLength },
+      [ports[0]],
+    );
+  });
+</script>

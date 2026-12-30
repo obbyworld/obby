@@ -7,6 +7,15 @@ export function stripHiddenChars(text: string): string {
   return text.replace(HIDDEN_CHARS, "");
 }
 
+// Someone can also name a thing with characters that draw nothing at all, such as
+// a zero-width space or a Hangul filler.
+export function stripInvisibleChars(text: string): string {
+  return stripHiddenChars(text).replace(
+    /[\p{Default_Ignorable_Code_Point}\p{Cf}\u2028\u2029]/gu,
+    "",
+  );
+}
+
 export function revealHiddenChars(text: string): string {
   return text.replace(HIDDEN_CHARS, (char) => encodeURIComponent(char));
 }

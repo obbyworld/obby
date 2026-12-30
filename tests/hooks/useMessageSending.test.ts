@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useMessageSending } from "../../src/hooks/useMessageSending";
 import { base64DecodeUtf8 } from "../../src/lib/base64";
 import ircClient from "../../src/lib/ircClient";
+import * as plugins from "../../src/lib/plugins/commands";
 import useStore from "../../src/store";
 import type { Channel, Message, Server, User } from "../../src/types";
 
@@ -92,6 +93,31 @@ describe("slash commands shared by the server and bots", () => {
       name: "pkg",
       bot: "netbot",
     });
+  });
+});
+
+describe("slash commands of plugins", () => {
+  beforeEach(() => {
+    useStore.setState({ servers: [server] });
+    vi.restoreAllMocks();
+    vi.spyOn(plugins, "tryPluginCommand").mockReturnValue(true);
+    vi.spyOn(ircClient, "sendRaw").mockImplementation(() => {});
+  });
+
+  it("gives the plugin the open chat and the rest of the line", () => {
+    runCommand("/seen ann  bob");
+    expect(plugins.tryPluginCommand).toHaveBeenCalledWith("seen", {
+      serverId: "s1",
+      target: "#lobby",
+      text: "ann  bob",
+    });
+    expect(ircClient.sendRaw).not.toHaveBeenCalled();
+  });
+
+  it("keeps a command the server has away from plugins", () => {
+    runCommand("/whois ann");
+    expect(plugins.tryPluginCommand).not.toHaveBeenCalled();
+    expect(ircClient.sendRaw).toHaveBeenCalledWith("s1", "whois ann");
   });
 });
 

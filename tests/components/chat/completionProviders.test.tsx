@@ -249,3 +249,28 @@ describe("typedBotCommand", () => {
     expect(typedBotCommand("/pkg ", 5, [me, pkg("a")])).toBeNull();
   });
 });
+
+describe("plugin commands", () => {
+  const command = (name: string) => ({
+    name,
+    description: "Show nicks",
+    run: 1,
+    pluginKey: "7:org.example.demo",
+    pluginName: "Demo",
+  });
+
+  it("lists them after the server's, which own their names", () => {
+    const server = { cmdsAvailable: ["whois"] } as unknown as Server;
+    const plugin = slashSuggestions(server, undefined, [
+      command("whois"),
+      command("seen"),
+    ]).filter(({ source }) => source.kind === "plugin");
+    expect(plugin).toEqual([
+      {
+        name: "seen",
+        description: "Show nicks",
+        source: { kind: "plugin", pluginName: "Demo" },
+      },
+    ]);
+  });
+});

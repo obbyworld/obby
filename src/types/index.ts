@@ -1,7 +1,7 @@
 export interface User {
   id: string;
   username: string;
-  hostname?: string; // User's hostname from WHO or CHGHOST
+  hostname?: string; // User's hostname from JOIN, WHO or CHGHOST
   realname?: string; // User's real name/gecos field from WHO
   avatar?: string;
   displayName?: string;

@@ -138,6 +138,7 @@ export function registerUserHandlers(store: StoreApi<AppState>): void {
       channelName,
       batchTag,
       time,
+      host,
       account,
       realname,
     }) => {
@@ -182,7 +183,7 @@ export function registerUserHandlers(store: StoreApi<AppState>): void {
           // Netsplit/netjoin batch — defer to batch handler
           batch.events.push({
             type: "JOIN",
-            data: { serverId, username, channelName, account, realname },
+            data: { serverId, username, channelName, host, account, realname },
           });
           return;
         }
@@ -277,6 +278,7 @@ export function registerUserHandlers(store: StoreApi<AppState>): void {
                 id: uuidv4(),
                 username,
                 isOnline: true,
+                hostname: host,
                 account: account || undefined,
                 realname: realname || undefined,
                 metadata: joinedUserMetadata,

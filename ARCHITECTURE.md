@@ -407,6 +407,47 @@ This means commits automatically stay in sync — you never need to run extract 
   - `showExternalContent`: Display all external media (requires user confirmation)
 - **URL Validation**: `isUrlFromTrustedSource()` validates URLs against all trusted sources
 
+### Plugins
+
+A plugin is a GitHub repo with an `obby-plugin.json` and one built script. Code lives in `src/lib/plugins/`, and `packages/plugin-sdk` holds the types a plugin is written against.
+
+```mermaid
+flowchart LR
+  subgraph frame["iframe, opaque origin, no network"]
+    worker["Worker: plugin code"]
+  end
+  worker -- "JSON over a MessagePort" --> calls["calls.ts: permission, rate, arguments"]
+  calls --> app["Store and IRC connection"]
+  app -- "events the plugin may read" --> worker
+```
+
+We treat every plugin as hostile:
+
+| A plugin tries to                           | What stops it                                                                                                                                      |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read passwords, keys, settings or the page  | It runs in a Worker inside a sandboxed iframe with an origin of its own, so it has no DOM, cookies or app storage                                  |
+| Send data to a server of its own            | The iframe's CSP blocks every request, and a Worker has no navigation or WebRTC                                                                    |
+| Do more than the user allowed               | `performCall` checks the permission on every call, and events are filtered by permission before they are sent                                      |
+| Smuggle a second IRC command into a message | `performCall` refuses line breaks, NUL, client requests, several targets and services as targets                                                   |
+| Read or weaken an encrypted chat            | Encrypted chats never become events, private messages leave through `routeOutgoingPM`, and text that looks like an encryption handshake is refused |
+| Imitate the app                             | The app draws every menu, page and line from plain text and adds the plugin's name. Built-in, server and common IRC commands keep their meaning    |
+| Freeze or flood the app                     | We stop a plugin that misses pings or makes too many calls, and we limit how fast it sends. `LIMITS` in the SDK holds the numbers                  |
+| Change after the install                    | The code comes from one commit and is stored. An update is a choice of the user, and new permissions are shown first                               |
+| Pass itself off as a reviewed plugin        | Plugins are keyed by GitHub's numeric repo id, and only the id of the official repo is shown without a warning                                     |
+
+Turning a permission or a plugin off counts at once, before it is saved. Menus, commands and pages that a plugin sets without the permission are kept and stay hidden, so the user can turn them on while it runs.
+
+One tab runs the plugins, the one that holds the `obby-plugins` Web Lock. Two tabs would both answer a message and overwrite each other's saved data.
+
+These risks remain:
+
+- A plugin that may read messages and send them can pass them on to anyone on the same network. The install dialog and the plugin's page say so.
+- A plugin that may send messages can use the commands of channel bots, such as `!kick`, with the user's rights.
+- A plugin can use a lot of memory.
+- Opening the Plugins page contacts GitHub, for the catalog and for each repo an installed plugin comes from.
+
+`npm run test:plugin-sandbox` runs hostile plugins in a real browser and fails when one gets out. The mobile apps have no plugins.
+
 ## 📋 Implementation Guidelines
 
 ### Adding New Features

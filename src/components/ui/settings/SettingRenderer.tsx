@@ -58,15 +58,16 @@ export const TextDraftInput: React.FC<{
   isComplete?: (draft: string) => boolean;
   placeholder?: string;
   disabled?: boolean;
-}> = ({ value, onCommit, isComplete, placeholder, disabled }) => {
+  maxLength?: number;
+  "aria-label"?: string;
+}> = ({ value, onCommit, isComplete, ...inputProps }) => {
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
   return (
     <TextInput
       className="field-input"
+      {...inputProps}
       value={draft}
-      placeholder={placeholder}
-      disabled={disabled}
       onChange={(e) => {
         const next = e.target.value;
         setDraft(next);

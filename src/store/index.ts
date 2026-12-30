@@ -186,6 +186,7 @@ interface JoinBatchEvent {
     serverId: string;
     username: string;
     channelName: string;
+    host?: string;
     account?: string; // From extended-join
     realname?: string; // From extended-join
   };

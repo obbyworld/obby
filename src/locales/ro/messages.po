@@ -456,6 +456,7 @@ msgstr "Activitate"
 
 #: src/components/pages/TwoFactorPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/settings/CustomMentionsField.tsx
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Add"
@@ -510,6 +511,11 @@ msgstr "Adăugați excepție"
 msgid "Add exception mask (e.g., nick!*@*, *!*@host.com)"
 msgstr "Adaugă mască de excepție (ex. nick!*@*, *!*@host.com)"
 
+#: src/components/ui/PluginsScreen.tsx
+#: src/components/ui/PluginsScreen.tsx
+msgid "Add from a GitHub address"
+msgstr "Adaugă de la o adresă GitHub"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add invitation"
 msgstr "Adăugați invitație"
@@ -521,6 +527,14 @@ msgstr "Adaugă mască de invitație (ex. nick!*@*, *!*@host.com)"
 #: src/components/ui/AddServerModal.tsx
 msgid "Add IRC Server"
 msgstr "Adaugă server IRC"
+
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Să adauge elemente în meniul membrilor"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Să adauge o pagină proprie"
 
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +564,10 @@ msgstr "Adăugați reguli care stabilesc ce activitate să urmăriți și ce să
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Adaugă server"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Să adauge comenzi slash"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -699,6 +717,22 @@ msgstr "Sigur doriți să ștergeți acest mesaj? Această acțiune nu poate fi 
 msgid "Ask a channel operator to change this list."
 msgstr "Cere unui operator al canalului să modifice această listă."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author for a smaller plugin, this one is over 2 MB"
+msgstr "Cere autorului un plugin mai mic, acesta depășește 2 MB"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix \"{detail}\" in obby-plugin.json"
+msgstr "Cere autorului să corecteze „{detail}” în obby-plugin.json"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix {detail}, it is not valid JSON"
+msgstr "Cere autorului să corecteze {detail}, nu este un JSON valid"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix the plugin list in obby-plugins.json"
+msgstr "Cere autorului să corecteze lista de pluginuri din obby-plugins.json"
+
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "Ask the server admin to advertise a backend URL (draft/authtoken or obby.world/FILEHOST) to manage packs."
 msgstr "Cereți administratorului serverului să anunțe un URL de backend (draft/authtoken sau obby.world/FILEHOST) pentru a gestiona pachetele."
@@ -783,6 +817,10 @@ msgstr "Autentificare automată ca operator la conectare"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Automatically switch to single line for short messages"
 msgstr "Comutare automată la linie unică pentru mesaje scurte"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Available"
+msgstr "Disponibile"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 #: src/lib/settings/definitions/allSettings.ts
@@ -948,10 +986,6 @@ msgstr "Bot"
 msgid "BOT"
 msgstr "BOT"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Bot Builder"
-msgstr "Constructor de boți"
-
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
 msgstr "Comenzi bot"
@@ -990,8 +1024,8 @@ msgstr "Browserul nu expune WebAuthn"
 msgid "Browsers only reveal your speakers once you have allowed access to a microphone or camera. Nothing is recorded."
 msgstr "Browserele afișează difuzoarele doar după ce permiteți accesul la microfon sau cameră. Nimic nu este înregistrat."
 
-#. placeholder {0}: plugin.author
-#: src/components/ui/PluginsScreen.tsx
+#. placeholder {0}: plugin.manifest.author
+#: src/components/ui/plugins/PluginSummary.tsx
 msgid "by {0}"
 msgstr "de {0}"
 
@@ -1029,6 +1063,7 @@ msgstr "Nu poți elimina ultima credențială 2FA"
 #: src/components/ui/InviteUserModal.tsx
 #: src/components/ui/LocationShareModal.tsx
 #: src/components/ui/ModerationModal.tsx
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/RegionSelectOverlay.tsx
 #: src/components/ui/RemoveServerConfirmModal.tsx
 #: src/components/ui/settings/HistoryUsageField.tsx
@@ -1188,10 +1223,6 @@ msgstr "Proprietățile canalului"
 msgid "Channel settings"
 msgstr "Setările canalului"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Channel Stats"
-msgstr "Statistici canal"
-
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
 msgstr "Canal de intrat (#nume)"
@@ -1228,9 +1259,25 @@ msgstr "Chat"
 msgid "Chats and networks"
 msgstr "Conversații și rețele"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check the address, that repo has no Obby plugin"
+msgstr "Verifică adresa, acel depozit nu conține un plugin Obby"
+
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Verifică codul și încearcă din nou"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your connection and try again, GitHub did not answer"
+msgstr "Verifică conexiunea și încearcă din nou, GitHub nu a răspuns"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your free disk space and try again, Obby could not save this plugin"
+msgstr "Verifică spațiul liber pe disc și încearcă din nou, Obby nu a putut salva acest plugin"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Verifică spațiul liber pe disc și încearcă din nou. Obby nu a putut salva această modificare a pluginurilor tale."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1413,10 +1460,6 @@ msgstr "Cod"
 msgid "Code accepted."
 msgstr "Cod acceptat."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Code Snippets"
-msgstr "Fragmente de cod"
-
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1440,9 +1483,9 @@ msgstr "Culoare"
 msgid "Color & Formatting"
 msgstr "Culoare și formatare"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Coming soon"
-msgstr "În curând"
+#: src/components/chat/completionProviders.tsx
+msgid "Command from a plugin"
+msgstr "Comandă dintr-un plugin"
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1913,10 +1956,6 @@ msgstr "Descriere (opțional, ex. „Testeri beta T3”)"
 msgid "Description (optional)"
 msgstr "Descriere (opțional)"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Design your own colors and share them as themes."
-msgstr "Creează-ți propriile culori și distribuie-le ca teme."
-
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
 msgid "Device names are hidden until you allow camera access."
@@ -2279,6 +2318,10 @@ msgstr "Introdu un nume de canal pentru pachetele specifice canalului."
 msgid "Enter a channel to send users to when they cannot join this one. Leave empty to disable."
 msgstr "Introdu un canal către care să fie trimiși utilizatorii când nu pot intra pe acesta. Lasă gol pentru a dezactiva."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Enter a GitHub address, such as github.com/name/repo"
+msgstr "Introdu o adresă GitHub, de exemplu github.com/name/repo"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Enter a name with any spaces, emoji, or symbols. IRC commands still use the real name ({channelName})."
 msgstr "Introduceți un nume cu spații, emoji sau simboluri. Comenzile IRC folosesc în continuare numele real ({channelName})."
@@ -2403,13 +2446,13 @@ msgstr "Introdu numele de utilizator de invitat"
 msgid "Enter your account name. We'll email a 6-digit recovery code to the verified address on file."
 msgstr "Introdu numele contului. Vom trimite un cod de recuperare din 6 cifre la adresa de e-mail verificată asociată."
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Errors"
+msgstr "Erori"
+
 #: src/components/ui/QuickActions.tsx
 msgid "esc to close"
 msgstr "esc pentru a închide"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Event Planner"
-msgstr "Planificator de evenimente"
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2661,10 +2704,6 @@ msgstr "General"
 msgid "General Support Channel"
 msgstr "Canal general de suport"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Get notified when someone says the words you follow."
-msgstr "Primește notificări când cineva spune cuvintele urmărite."
-
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
 msgstr "GIF"
@@ -2842,9 +2881,15 @@ msgstr "Intrare"
 msgid "Insert emoji"
 msgstr "Inserează emoji"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Install"
 msgstr "Instalează"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Install {0}?"
+msgstr "Instalezi {0}?"
 
 #: src/components/ui/settings/PushMethodField.tsx
 msgid "Install a UnifiedPush app first"
@@ -2853,6 +2898,10 @@ msgstr "Instalează mai întâi o aplicație UnifiedPush"
 #: src/components/ui/UpdateModal.tsx
 msgid "Install and restart"
 msgstr "Instalează și repornește"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Installed"
+msgstr "Instalate"
 
 #: src/lib/settings/registry.ts
 msgid "Invalid format"
@@ -2937,6 +2986,22 @@ msgstr "Servere IRC:"
 msgid "is now known as **{newNick}**"
 msgstr "acum este cunoscut ca **{newNick}**"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It can"
+msgstr "Poate"
+
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "It can read messages and send them on to other people."
+msgstr "Poate citi mesaje și le poate trimite altor persoane."
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It now also wants to"
+msgstr "Acum vrea și"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Its script never starts the plugin"
+msgstr "Scriptul său nu pornește niciodată pluginul"
+
 #: src/components/message/JsonLogMessage.tsx
 #: src/components/pages/ChannelBrowser.tsx
 #: src/components/ui/ChannelKeyModal.tsx
@@ -3017,14 +3082,14 @@ msgstr "Ține Obby deschis pentru a primi notificări"
 msgid "Keep the channel after everyone leaves. Only IRCops can set this."
 msgstr "Păstrează canalul după ce pleacă toată lumea. Doar IRCops pot seta asta."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Keyword Alerts"
-msgstr "Alerte pentru cuvinte cheie"
-
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Dă afară utilizatorul"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Să dea afară, să baneze, să avertizeze și să schimbe moduri în numele tău"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3134,10 +3199,6 @@ msgstr "Leagă cu {0}"
 msgid "Live"
 msgstr "În direct"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Live Translate"
-msgstr "Traducere live"
-
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
 msgstr "Încarcă mai multe rezultate"
@@ -3219,10 +3280,6 @@ msgstr "Securitate scăzută a legăturii (Nivel {securityLevel})"
 #: src/components/voice/VoiceDock.tsx
 msgid "Lower hand"
 msgstr "Coboară mâna"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Make simple bots that answer commands, with no code."
-msgstr "Creează boți simpli care răspund la comenzi, fără cod."
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -3835,6 +3892,11 @@ msgstr "Încă nu există rețele upstream."
 msgid "No viewers yet."
 msgstr "Niciun spectator încă."
 
+#. placeholder {0}: source.repo
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Nobody reviewed this plugin. Install it only if you trust {0}."
+msgstr "Nimeni nu a verificat acest plugin. Instalează-l doar dacă ai încredere în {0}."
+
 #: src/components/layout/VoiceChannelView.tsx
 msgid "Nobody's here. Ask someone to /join {channelName}."
 msgstr "Nu e nimeni aici. Roagă pe cineva să scrie /join {channelName}."
@@ -3904,7 +3966,24 @@ msgstr "Obby"
 msgid "Obby - Bringing IRC to the future"
 msgstr "Obby - Aducând IRC în viitor"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby could not open the data it saved"
+msgstr "Obby nu a putut deschide datele salvate"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it did not answer"
+msgstr "Obby l-a oprit pentru că nu răspundea"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it made too many calls"
+msgstr "Obby l-a oprit pentru că a făcut prea multe apeluri"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it sent an invalid message"
+msgstr "Obby l-a oprit pentru că a trimis un mesaj nevalid"
+
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 msgid "Off"
 msgstr "Oprit"
 
@@ -3926,6 +4005,10 @@ msgstr "OK"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "on"
 msgstr "activ"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "One per line"
+msgstr "Câte unul pe linie"
 
 #: src/components/layout/ChatHeader.tsx
 #: src/components/layout/MemberList.tsx
@@ -4131,10 +4214,6 @@ msgstr "Parola a fost actualizată. Vă puteți autentifica acum."
 msgid "Passwords don't match."
 msgstr "Parolele nu se potrivesc."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Lipește cod cu evidențiere de sintaxă și numere de linie."
-
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
 msgstr "Modelul există deja"
@@ -4178,6 +4257,10 @@ msgstr "Permanent"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Permanent channel (+P)"
 msgstr "Canal permanent (+P)"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Permissions"
+msgstr "Permisiuni"
 
 #: src/components/ui/CameraCaptureModal.tsx
 #: src/components/ui/CameraCaptureModal.tsx
@@ -4259,7 +4342,13 @@ msgstr "Introduceți un nume de utilizator"
 msgid "Please wait..."
 msgstr "Vă rugăm așteptați..."
 
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Plugin {name}: {0}"
+
 #: src/components/layout/ChannelList.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
 msgstr "Pluginuri"
@@ -4422,9 +4511,13 @@ msgstr "a reacționat la acest mesaj"
 msgid "Read all"
 msgstr "Citește tot"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Read every message in your own language."
-msgstr "Citește fiecare mesaj în limba ta."
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Să citească mesajele din canalele tale"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Să citească mesajele private pe care le primești"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4575,6 +4668,8 @@ msgstr "Note de lansare"
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 msgid "Remove"
 msgstr "Elimină"
 
@@ -4582,6 +4677,11 @@ msgstr "Elimină"
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Remove \"{0}\"? You will no longer be able to use it as a second factor."
 msgstr "Elimini \"{0}\"? Nu o vei mai putea folosi ca al doilea factor."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Remove {0}?"
+msgstr "Elimini {0}?"
 
 #: src/components/ui/ModerationModal.tsx
 msgid "Remove {username} from the channel"
@@ -4718,6 +4818,10 @@ msgstr "Reguli"
 msgid "Run {name}?"
 msgstr "Executați {name}?"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Run them in this tab"
+msgstr "Rulează-le în această filă"
+
 #: src/components/ui/WorkflowStatusBadge.tsx
 #: src/components/ui/WorkflowStepRow.tsx
 msgid "running"
@@ -4789,10 +4893,6 @@ msgstr "Se salvează..."
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Scan this QR code with your authenticator app, then confirm with the 6-digit code it shows."
 msgstr "Scanează acest cod QR cu aplicația de autentificare, apoi confirmă cu codul din 6 cifre afișat."
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Schedule meetups and remind the channel before they start."
-msgstr "Programează întâlniri și amintește-le canalului înainte de început."
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4907,6 +5007,14 @@ msgstr "Grupuri de securitate"
 msgid "Security Warning"
 msgstr "Avertisment de securitate"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "See all plugins"
+msgstr "Vezi toate pluginurile"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "See changes"
+msgstr "Vezi modificările"
+
 #: src/components/layout/ChannelContextMenu.tsx
 #: src/components/layout/ChatHeader.tsx
 msgid "See channel info"
@@ -4922,9 +5030,9 @@ msgstr "Vezi profilul"
 msgid "See viewers"
 msgstr "Vezi spectatorii"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "See who talks most and when your channel is busy."
-msgstr "Vezi cine vorbește cel mai mult și când canalul e activ."
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Să vadă rețelele, canalele și membrii tăi și ce fac aceștia"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4981,6 +5089,10 @@ msgstr "Trimite mesajul"
 msgid "Send Message"
 msgstr "Trimite mesaj"
 
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Să trimită mesaje, să intre și să iasă din canale în numele tău"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
 msgstr "Trimiteți OPER cu numele și parola de mai sus acum."
@@ -5012,6 +5124,10 @@ msgstr "Se trimite"
 #: src/components/ui/PasswordRecoveryModal.tsx
 msgid "Sending…"
 msgstr "Se trimite…"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Sent as you"
+msgstr "Trimise în numele tău"
 
 #: src/components/ui/UploadProgressBar.tsx
 msgid "Sent unencrypted because OTR encrypts text only"
@@ -5174,6 +5290,7 @@ msgstr "Se setează…"
 
 #: src/components/pages/pageSections.tsx
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 #: src/components/ui/QuickActions/gotoResults.ts
 #: src/components/ui/QuickActions/pageTargets.ts
 #: src/components/ui/QuickActions/resultMeta.tsx
@@ -5231,6 +5348,10 @@ msgstr "Afișați comentariile ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Afișați în meniul botilor"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Să afișeze propriile rânduri în conversațiile tale"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5428,6 +5549,10 @@ msgstr "Oprește transmiterea"
 msgid "Stop video"
 msgstr "Oprește camera video"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Stopped"
+msgstr "Oprit"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Stored passwords"
 msgstr "Parole salvate"
@@ -5553,9 +5678,9 @@ msgstr "Serverul ți-a refuzat intrarea. Verifică modurile canalului și încea
 msgid "The user will receive an invitation to join {channelName}."
 msgstr "Utilizatorul va primi o invitație să se alăture {channelName}."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Theme Studio"
-msgstr "Studio de teme"
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This also deletes everything the plugin saved."
+msgstr "Aceasta șterge și tot ce a salvat pluginul."
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."
@@ -5634,6 +5759,10 @@ msgstr "Această rețea"
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "This pack has no emoji yet. Add one above."
 msgstr "Acest pachet nu are încă emoji. Adaugă unul mai sus."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This plugin stopped. Turn it off and on to restart it."
+msgstr "Acest plugin s-a oprit. Dezactivează-l și activează-l din nou pentru a-l reporni."
 
 #: src/components/ui/BouncerNetworkDisconnectConfirmModal.tsx
 msgid "This removes the network from your soju bouncer. To use it again, you'll need to add it back."
@@ -5752,6 +5881,10 @@ msgstr "Surse de încredere"
 msgid "Try again"
 msgstr "Încearcă din nou"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Try again in an hour, GitHub is limiting requests"
+msgstr "Încearcă din nou peste o oră, GitHub limitează cererile"
+
 #: src/lib/mediaUpload.ts
 msgid "Try the upload again."
 msgstr "Încearcă din nou încărcarea."
@@ -5771,6 +5904,11 @@ msgstr "Pornește lanterna"
 #: src/components/pages/SettingsPage.tsx
 msgid "Turn off media previews."
 msgstr "Dezactivați previzualizările media."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Turn on {0}"
+msgstr "Activează {0}"
 
 #: src/components/ui/settings/HistoryUsageField.tsx
 msgid "Turn on Keep chat history to start saving"
@@ -5849,9 +5987,22 @@ msgstr "Anulează fixarea conversației private"
 msgid "Unpin this private message conversation"
 msgstr "Anulează fixarea acestei conversații private"
 
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "unreviewed"
+msgstr "neverificat"
+
 #: src/components/layout/BotPane.tsx
 msgid "Unsuspend"
 msgstr "Anulează suspendarea"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update"
+msgstr "Actualizează"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update {0}?"
+msgstr "Actualizezi {0}?"
 
 #: src/components/ui/UpdateModal.tsx
 msgid "Update available"
@@ -5860,6 +6011,15 @@ msgstr "Actualizare disponibilă"
 #: src/components/ui/UpdateModal.tsx
 msgid "Update failed. Please try again."
 msgstr "Actualizarea a eșuat. Încearcă din nou."
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Update Obby to use this plugin"
+msgstr "Actualizează Obby pentru a folosi acest plugin"
+
+#. placeholder {0}: update.manifest.version
+#: src/components/ui/PluginsScreen.tsx
+msgid "Update to {0}"
+msgstr "Actualizează la {0}"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Upload an image or enter a URL. Use {sizeToken} in the URL for dynamic sizing."
@@ -5909,6 +6069,10 @@ msgstr "Folosiți un port websocket securizat."
 #: src/components/pages/SettingsPage.tsx
 msgid "Use a server with IRCv3 METADATA to set your avatar, display name, and status."
 msgstr "Folosiți un server cu IRCv3 METADATA pentru a seta avatarul, numele afișat și starea."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Use at most {listItems} lines of {listItem} characters to save this"
+msgstr "Folosește cel mult {listItems} linii de {listItem} caractere pentru a salva"
 
 #: src/components/pages/RegisterAccountSection.tsx
 #: src/components/pages/ServerSettingsPage.tsx
@@ -6346,6 +6510,10 @@ msgstr "Mesajele tale cu {nick} sunt criptate. Aceste fișiere sunt prea mari pe
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your personal website"
 msgstr "Site-ul dvs. web personal"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Your plugins run in another Obby tab."
+msgstr "Pluginurile tale rulează în altă filă Obby."
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your preferred color code"

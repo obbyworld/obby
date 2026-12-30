@@ -6,6 +6,7 @@ import { botPriority } from "../../lib/botPriority";
 import { getClientCommands } from "../../lib/clientCommands";
 import type { ResolvedShortcode } from "../../lib/customEmoji";
 import { rankEmojis } from "../../lib/emojiSearch";
+import type { PluginCommand } from "../../lib/plugins/commands";
 import type { BotCommandOption, Channel, Server, User } from "../../types";
 
 const MAX_EMOJIS = 10;
@@ -174,6 +175,7 @@ export function emojiProvider(
 export type SlashSuggestionSource =
   | { kind: "client" }
   | { kind: "server" }
+  | { kind: "plugin"; pluginName: string }
   | { kind: "bot"; botNick: string; scope?: "channel" | "server" };
 
 export interface SlashSuggestion {
@@ -208,7 +210,11 @@ export function typedBotCommand(
   const bot = match[2]?.toLowerCase();
   const named = suggestions.filter((s) => s.name.toLowerCase() === name);
   if (named.some((s) => s.source.kind === "client")) return null;
-  if (!bot && named.some((s) => s.source.kind === "server")) return null;
+  if (
+    !bot &&
+    named.some((s) => s.source.kind === "server" || s.source.kind === "plugin")
+  )
+    return null;
   const bots = named.filter(
     (s): s is SlashSuggestion & { source: { kind: "bot" } } =>
       s.source.kind === "bot" &&
@@ -236,6 +242,8 @@ function sourceLabel(source: SlashSuggestionSource): {
         label: t`server`,
         title: t`Command provided by the IRC server`,
       };
+    case "plugin":
+      return { label: source.pluginName, title: t`Command from a plugin` };
     case "bot":
       return {
         label: `@${source.botNick}`,
@@ -248,11 +256,12 @@ function sourceLabel(source: SlashSuggestionSource): {
 }
 
 // Client commands come first because they own their names, then the server's
-// cmdslist, then bot schemas by botPriority. A bare `/cmd` runs the first of
+// cmdslist, then plugins, then bot schemas by botPriority. A bare `/cmd` runs the first of
 // these, so a bot behind it is picked as `/cmd@bot`.
 export function slashSuggestions(
   server: Server | undefined,
   channel: Channel | undefined,
+  pluginCommands: readonly PluginCommand[] = [],
 ): SlashSuggestion[] {
   const suggestions: SlashSuggestion[] = [];
   const seen = new Set<string>();
@@ -271,6 +280,17 @@ export function slashSuggestions(
   for (const name of server?.cmdsAvailable ?? []) {
     if (seen.has(name.toLowerCase())) continue;
     suggestions.push({ name, source: { kind: "server" } });
+    seen.add(name.toLowerCase());
+  }
+
+  for (const { name, description, pluginName } of pluginCommands) {
+    if (seen.has(name)) continue;
+    suggestions.push({
+      name,
+      description,
+      source: { kind: "plugin", pluginName },
+    });
+    seen.add(name);
   }
 
   if (server?.botCommands) {

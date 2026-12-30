@@ -2,6 +2,7 @@ import {
   addBytes,
   awaitRequest,
   GAPS,
+  inTx,
   META,
   ROWS,
   readBytes,
@@ -161,26 +162,6 @@ function enqueue<T>(
 
 export function whenHistoryIdle(): Promise<void> {
   return chain.then(() => undefined);
-}
-
-function inTx<T>(
-  db: IDBDatabase,
-  stores: string[],
-  mode: IDBTransactionMode,
-  fn: (tx: IDBTransaction) => Promise<T>,
-): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(stores, mode);
-    let result: T;
-    tx.oncomplete = () => resolve(result);
-    tx.onabort = () => reject(tx.error);
-    fn(tx).then(
-      (value) => {
-        result = value;
-      },
-      (error: unknown) => reject(error),
-    );
-  });
 }
 
 function walk(

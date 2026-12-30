@@ -456,6 +456,7 @@ msgstr "활동"
 
 #: src/components/pages/TwoFactorPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/settings/CustomMentionsField.tsx
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Add"
@@ -510,6 +511,11 @@ msgstr "예외 추가"
 msgid "Add exception mask (e.g., nick!*@*, *!*@host.com)"
 msgstr "예외 마스크 추가 (예: nick!*@*, *!*@host.com)"
 
+#: src/components/ui/PluginsScreen.tsx
+#: src/components/ui/PluginsScreen.tsx
+msgid "Add from a GitHub address"
+msgstr "GitHub 주소로 추가"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add invitation"
 msgstr "초대 추가"
@@ -521,6 +527,14 @@ msgstr "초대 마스크 추가 (예: nick!*@*, *!*@host.com)"
 #: src/components/ui/AddServerModal.tsx
 msgid "Add IRC Server"
 msgstr "IRC 서버 추가"
+
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "멤버 메뉴에 항목 추가"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "자체 페이지 추가"
 
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +564,10 @@ msgstr "감시할 활동과 임계값을 넘었을 때의 동작을 정하는 �
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "서버 추가"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "슬래시 명령어 추가"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -699,6 +717,22 @@ msgstr "이 메시지를 삭제하시겠습니까? 이 작업은 취소할 수 �
 msgid "Ask a channel operator to change this list."
 msgstr "이 목록을 변경하려면 채널 운영자에게 요청하세요."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author for a smaller plugin, this one is over 2 MB"
+msgstr "이 플러그인은 2 MB를 초과합니다. 제작자에게 더 작게 만들어 달라고 요청하세요"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix \"{detail}\" in obby-plugin.json"
+msgstr "제작자에게 obby-plugin.json의 \"{detail}\" 항목을 수정해 달라고 요청하세요"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix {detail}, it is not valid JSON"
+msgstr "{detail} 파일이 올바른 JSON이 아닙니다. 제작자에게 수정을 요청하세요"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix the plugin list in obby-plugins.json"
+msgstr "제작자에게 obby-plugins.json의 플러그인 목록을 수정해 달라고 요청하세요"
+
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "Ask the server admin to advertise a backend URL (draft/authtoken or obby.world/FILEHOST) to manage packs."
 msgstr "팩을 관리하려면 서버 관리자에게 백엔드 URL(draft/authtoken 또는 obby.world/FILEHOST)을 공개해 달라고 요청하세요."
@@ -783,6 +817,10 @@ msgstr "연결 시 자동으로 operator로 인증"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Automatically switch to single line for short messages"
 msgstr "짧은 메시지의 경우 자동으로 한 줄 모드로 전환"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Available"
+msgstr "사용 가능"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 #: src/lib/settings/definitions/allSettings.ts
@@ -948,10 +986,6 @@ msgstr "봇"
 msgid "BOT"
 msgstr "BOT"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Bot Builder"
-msgstr "봇 빌더"
-
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
 msgstr "Bot 명령어"
@@ -990,8 +1024,8 @@ msgstr "브라우저가 WebAuthn을 제공하지 않습니다"
 msgid "Browsers only reveal your speakers once you have allowed access to a microphone or camera. Nothing is recorded."
 msgstr "브라우저는 마이크 또는 카메라 액세스를 허용해야 스피커를 표시합니다. 아무것도 녹음되지 않습니다."
 
-#. placeholder {0}: plugin.author
-#: src/components/ui/PluginsScreen.tsx
+#. placeholder {0}: plugin.manifest.author
+#: src/components/ui/plugins/PluginSummary.tsx
 msgid "by {0}"
 msgstr "제작: {0}"
 
@@ -1029,6 +1063,7 @@ msgstr "마지막 2FA 인증 수단은 삭제할 수 없습니다"
 #: src/components/ui/InviteUserModal.tsx
 #: src/components/ui/LocationShareModal.tsx
 #: src/components/ui/ModerationModal.tsx
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/RegionSelectOverlay.tsx
 #: src/components/ui/RemoveServerConfirmModal.tsx
 #: src/components/ui/settings/HistoryUsageField.tsx
@@ -1188,10 +1223,6 @@ msgstr "채널 속성"
 msgid "Channel settings"
 msgstr "채널 설정"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Channel Stats"
-msgstr "채널 통계"
-
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
 msgstr "참여할 채널 (#이름)"
@@ -1228,9 +1259,25 @@ msgstr "채팅"
 msgid "Chats and networks"
 msgstr "채팅 및 네트워크"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check the address, that repo has no Obby plugin"
+msgstr "이 저장소에는 Obby 플러그인이 없습니다. 주소를 확인하세요"
+
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "코드를 확인하고 다시 시도하세요"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your connection and try again, GitHub did not answer"
+msgstr "GitHub가 응답하지 않았습니다. 연결을 확인하고 다시 시도하세요"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your free disk space and try again, Obby could not save this plugin"
+msgstr "Obby가 이 플러그인을 저장할 수 없습니다. 디스크 여유 공간을 확인하고 다시 시도하세요"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "디스크 여유 공간을 확인하고 다시 시도하세요. Obby가 플러그인 변경 사항을 저장할 수 없습니다."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1413,10 +1460,6 @@ msgstr "코드"
 msgid "Code accepted."
 msgstr "코드가 확인되었습니다."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Code Snippets"
-msgstr "코드 스니펫"
-
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1440,9 +1483,9 @@ msgstr "색상"
 msgid "Color & Formatting"
 msgstr "색상 및 서식"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Coming soon"
-msgstr "곧 출시"
+#: src/components/chat/completionProviders.tsx
+msgid "Command from a plugin"
+msgstr "플러그인 명령어"
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1913,10 +1956,6 @@ msgstr "설명 (선택사항, 예: \"3분기 베타 테스터\")"
 msgid "Description (optional)"
 msgstr "설명 (선택)"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Design your own colors and share them as themes."
-msgstr "나만의 색상을 디자인하고 테마로 공유하세요."
-
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
 msgid "Device names are hidden until you allow camera access."
@@ -2279,6 +2318,10 @@ msgstr "채널 전용 팩에는 채널 이름을 입력하세요."
 msgid "Enter a channel to send users to when they cannot join this one. Leave empty to disable."
 msgstr "사용자가 이 채널에 참여할 수 없을 때 보낼 채널을 입력하세요. 비활성화하려면 비워 두세요."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Enter a GitHub address, such as github.com/name/repo"
+msgstr "github.com/name/repo 형식의 GitHub 주소를 입력하세요"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Enter a name with any spaces, emoji, or symbols. IRC commands still use the real name ({channelName})."
 msgstr "공백, 이모지, 기호를 포함한 이름을 입력하세요. IRC 명령에서는 실제 이름({channelName})이 계속 사용됩니다."
@@ -2403,13 +2446,13 @@ msgstr "초대할 사용자 이름 입력"
 msgid "Enter your account name. We'll email a 6-digit recovery code to the verified address on file."
 msgstr "계정 이름을 입력하세요. 등록된 인증 주소로 6자리 복구 코드를 이메일로 보내 드립니다."
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Errors"
+msgstr "오류"
+
 #: src/components/ui/QuickActions.tsx
 msgid "esc to close"
 msgstr "esc 닫기"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Event Planner"
-msgstr "이벤트 플래너"
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2661,10 +2704,6 @@ msgstr "일반"
 msgid "General Support Channel"
 msgstr "일반 지원 채널"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Get notified when someone says the words you follow."
-msgstr "팔로우하는 단어를 누군가 말하면 알림을 받으세요."
-
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
 msgstr "GIF"
@@ -2842,9 +2881,15 @@ msgstr "입력"
 msgid "Insert emoji"
 msgstr "이모지 삽입"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Install"
 msgstr "설치"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Install {0}?"
+msgstr "{0}을(를) 설치하시겠습니까?"
 
 #: src/components/ui/settings/PushMethodField.tsx
 msgid "Install a UnifiedPush app first"
@@ -2853,6 +2898,10 @@ msgstr "먼저 UnifiedPush 앱을 설치하세요"
 #: src/components/ui/UpdateModal.tsx
 msgid "Install and restart"
 msgstr "설치하고 다시 시작"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Installed"
+msgstr "설치됨"
 
 #: src/lib/settings/registry.ts
 msgid "Invalid format"
@@ -2937,6 +2986,22 @@ msgstr "IRC 서버:"
 msgid "is now known as **{newNick}**"
 msgstr "이제 **{newNick}**(으)로 알려져 있습니다"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It can"
+msgstr "할 수 있는 작업"
+
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "It can read messages and send them on to other people."
+msgstr "메시지를 읽고 다른 사람에게 보낼 수 있습니다."
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It now also wants to"
+msgstr "이제 다음 권한도 요청합니다"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Its script never starts the plugin"
+msgstr "스크립트가 플러그인을 시작하지 않습니다"
+
 #: src/components/message/JsonLogMessage.tsx
 #: src/components/pages/ChannelBrowser.tsx
 #: src/components/ui/ChannelKeyModal.tsx
@@ -3017,14 +3082,14 @@ msgstr "알림을 받으려면 Obby를 열어 두세요"
 msgid "Keep the channel after everyone leaves. Only IRCops can set this."
 msgstr "모두 나간 후에도 채널을 유지합니다. IRCop만 설정할 수 있습니다."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Keyword Alerts"
-msgstr "키워드 알림"
-
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "사용자 추방"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "내 이름으로 추방, 차단, 경고 및 모드 변경"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3134,10 +3199,6 @@ msgstr "{0}(으)로 연결"
 msgid "Live"
 msgstr "라이브"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Live Translate"
-msgstr "실시간 번역"
-
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
 msgstr "결과 더 불러오기"
@@ -3219,10 +3280,6 @@ msgstr "낮은 링크 보안 (레벨 {securityLevel})"
 #: src/components/voice/VoiceDock.tsx
 msgid "Lower hand"
 msgstr "손 내리기"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Make simple bots that answer commands, with no code."
-msgstr "코드 없이 명령에 응답하는 간단한 봇을 만드세요."
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -3835,6 +3892,11 @@ msgstr "아직 업스트림 네트워크가 없습니다."
 msgid "No viewers yet."
 msgstr "아직 시청자가 없습니다."
 
+#. placeholder {0}: source.repo
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Nobody reviewed this plugin. Install it only if you trust {0}."
+msgstr "아무도 검토하지 않은 플러그인입니다. {0}을(를) 신뢰하는 경우에만 설치하세요."
+
 #: src/components/layout/VoiceChannelView.tsx
 msgid "Nobody's here. Ask someone to /join {channelName}."
 msgstr "아무도 없습니다. /join {channelName}을 입력하도록 요청하세요."
@@ -3904,7 +3966,24 @@ msgstr "Obby"
 msgid "Obby - Bringing IRC to the future"
 msgstr "Obby - IRC를 미래로"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby could not open the data it saved"
+msgstr "Obby가 저장한 데이터를 열 수 없습니다"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it did not answer"
+msgstr "응답이 없어 Obby가 중지했습니다"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it made too many calls"
+msgstr "호출이 너무 많아 Obby가 중지했습니다"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it sent an invalid message"
+msgstr "잘못된 메시지를 보내 Obby가 중지했습니다"
+
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 msgid "Off"
 msgstr "끄기"
 
@@ -3926,6 +4005,10 @@ msgstr "확인"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "on"
 msgstr "켜기"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "One per line"
+msgstr "한 줄에 하나씩"
 
 #: src/components/layout/ChatHeader.tsx
 #: src/components/layout/MemberList.tsx
@@ -4131,10 +4214,6 @@ msgstr "비밀번호가 업데이트되었습니다. 이제 로그인할 수 있
 msgid "Passwords don't match."
 msgstr "비밀번호가 일치하지 않습니다."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Paste code with syntax highlighting and line numbers."
-msgstr "구문 강조와 줄 번호로 코드를 붙여넣으세요."
-
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
 msgstr "이미 존재하는 패턴입니다"
@@ -4178,6 +4257,10 @@ msgstr "영구"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Permanent channel (+P)"
 msgstr "영구 채널 (+P)"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Permissions"
+msgstr "권한"
 
 #: src/components/ui/CameraCaptureModal.tsx
 #: src/components/ui/CameraCaptureModal.tsx
@@ -4259,7 +4342,13 @@ msgstr "사용자 이름을 입력하세요"
 msgid "Please wait..."
 msgstr "잠시만 기다려 주세요..."
 
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "플러그인 {name}: {0}"
+
 #: src/components/layout/ChannelList.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
 msgstr "플러그인"
@@ -4422,9 +4511,13 @@ msgstr "이 메시지에 반응했습니다"
 msgid "Read all"
 msgstr "모두 읽기"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Read every message in your own language."
-msgstr "모든 메시지를 내 언어로 읽으세요."
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "내 채널의 메시지 읽기"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "내가 받는 비공개 메시지 읽기"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4575,6 +4668,8 @@ msgstr "릴리스 노트"
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 msgid "Remove"
 msgstr "제거"
 
@@ -4582,6 +4677,11 @@ msgstr "제거"
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Remove \"{0}\"? You will no longer be able to use it as a second factor."
 msgstr "\"{0}\"을(를) 삭제할까요? 더 이상 두 번째 인증 요소로 사용할 수 없습니다."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Remove {0}?"
+msgstr "{0}을(를) 제거하시겠습니까?"
 
 #: src/components/ui/ModerationModal.tsx
 msgid "Remove {username} from the channel"
@@ -4718,6 +4818,10 @@ msgstr "규칙"
 msgid "Run {name}?"
 msgstr "{name} 실행?"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Run them in this tab"
+msgstr "이 탭에서 실행"
+
 #: src/components/ui/WorkflowStatusBadge.tsx
 #: src/components/ui/WorkflowStepRow.tsx
 msgid "running"
@@ -4789,10 +4893,6 @@ msgstr "저장 중..."
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Scan this QR code with your authenticator app, then confirm with the 6-digit code it shows."
 msgstr "인증 앱으로 이 QR 코드를 스캔한 다음, 앱에 표시되는 6자리 코드로 확인하세요."
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Schedule meetups and remind the channel before they start."
-msgstr "모임을 예약하고 시작 전에 채널에 알려주세요."
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4907,6 +5007,14 @@ msgstr "보안 그룹"
 msgid "Security Warning"
 msgstr "보안 경고"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "See all plugins"
+msgstr "모든 플러그인 보기"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "See changes"
+msgstr "변경 사항 보기"
+
 #: src/components/layout/ChannelContextMenu.tsx
 #: src/components/layout/ChatHeader.tsx
 msgid "See channel info"
@@ -4922,9 +5030,9 @@ msgstr "프로필 보기"
 msgid "See viewers"
 msgstr "시청자 보기"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "See who talks most and when your channel is busy."
-msgstr "누가 가장 많이 말하고 채널이 언제 붐비는지 확인하세요."
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "내 네트워크, 채널, 멤버와 그 활동 보기"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4981,6 +5089,10 @@ msgstr "메시지 보내기"
 msgid "Send Message"
 msgstr "메시지 보내기"
 
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "내 이름으로 메시지 보내기, 채널 참여 및 나가기"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
 msgstr "위의 이름과 비밀번호로 지금 OPER를 보내세요."
@@ -5012,6 +5124,10 @@ msgstr "보내는 중"
 #: src/components/ui/PasswordRecoveryModal.tsx
 msgid "Sending…"
 msgstr "보내는 중…"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Sent as you"
+msgstr "내 이름으로 보낸 메시지"
 
 #: src/components/ui/UploadProgressBar.tsx
 msgid "Sent unencrypted because OTR encrypts text only"
@@ -5174,6 +5290,7 @@ msgstr "설정하는 중…"
 
 #: src/components/pages/pageSections.tsx
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 #: src/components/ui/QuickActions/gotoResults.ts
 #: src/components/ui/QuickActions/pageTargets.ts
 #: src/components/ui/QuickActions/resultMeta.tsx
@@ -5231,6 +5348,10 @@ msgstr "댓글 보기 ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "봇 메뉴에 표시"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "채팅에 자체 메시지 줄 표시"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5428,6 +5549,10 @@ msgstr "스트리밍 중지"
 msgid "Stop video"
 msgstr "비디오 중지"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Stopped"
+msgstr "중지됨"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Stored passwords"
 msgstr "저장된 비밀번호"
@@ -5553,9 +5678,9 @@ msgstr "서버가 참여를 거부했습니다. 채널 모드를 확인하고 �
 msgid "The user will receive an invitation to join {channelName}."
 msgstr "사용자가 {channelName} 참여 초대를 받게 됩니다."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Theme Studio"
-msgstr "테마 스튜디오"
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This also deletes everything the plugin saved."
+msgstr "플러그인이 저장한 모든 데이터도 삭제됩니다."
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."
@@ -5634,6 +5759,10 @@ msgstr "이 네트워크"
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "This pack has no emoji yet. Add one above."
 msgstr "이 팩에는 아직 이모지가 없습니다. 위에서 추가하세요."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This plugin stopped. Turn it off and on to restart it."
+msgstr "이 플러그인은 중지되었습니다. 다시 시작하려면 껐다가 켜세요."
 
 #: src/components/ui/BouncerNetworkDisconnectConfirmModal.tsx
 msgid "This removes the network from your soju bouncer. To use it again, you'll need to add it back."
@@ -5752,6 +5881,10 @@ msgstr "신뢰할 수 있는 출처"
 msgid "Try again"
 msgstr "다시 시도"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Try again in an hour, GitHub is limiting requests"
+msgstr "GitHub가 요청을 제한하고 있습니다. 1시간 후에 다시 시도하세요"
+
 #: src/lib/mediaUpload.ts
 msgid "Try the upload again."
 msgstr "업로드를 다시 시도하세요."
@@ -5771,6 +5904,11 @@ msgstr "손전등 켜기"
 #: src/components/pages/SettingsPage.tsx
 msgid "Turn off media previews."
 msgstr "미디어 미리 보기를 끄세요."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Turn on {0}"
+msgstr "{0} 켜기"
 
 #: src/components/ui/settings/HistoryUsageField.tsx
 msgid "Turn on Keep chat history to start saving"
@@ -5849,9 +5987,22 @@ msgstr "비공개 채팅 고정 해제"
 msgid "Unpin this private message conversation"
 msgstr "이 비공개 메시지 대화 고정 해제"
 
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "unreviewed"
+msgstr "검토 안 됨"
+
 #: src/components/layout/BotPane.tsx
 msgid "Unsuspend"
 msgstr "정지 해제"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update"
+msgstr "업데이트"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update {0}?"
+msgstr "{0}을(를) 업데이트하시겠습니까?"
 
 #: src/components/ui/UpdateModal.tsx
 msgid "Update available"
@@ -5860,6 +6011,15 @@ msgstr "업데이트 사용 가능"
 #: src/components/ui/UpdateModal.tsx
 msgid "Update failed. Please try again."
 msgstr "업데이트에 실패했습니다. 다시 시도해 주세요."
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Update Obby to use this plugin"
+msgstr "이 플러그인을 사용하려면 Obby를 업데이트하세요"
+
+#. placeholder {0}: update.manifest.version
+#: src/components/ui/PluginsScreen.tsx
+msgid "Update to {0}"
+msgstr "{0}(으)로 업데이트"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Upload an image or enter a URL. Use {sizeToken} in the URL for dynamic sizing."
@@ -5909,6 +6069,10 @@ msgstr "보안 웹소켓 포트를 사용하세요."
 #: src/components/pages/SettingsPage.tsx
 msgid "Use a server with IRCv3 METADATA to set your avatar, display name, and status."
 msgstr "아바타, 표시 이름, 상태를 설정하려면 IRCv3 METADATA를 지원하는 서버를 사용하세요."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Use at most {listItems} lines of {listItem} characters to save this"
+msgstr "저장하려면 {listItem}자 이하의 줄을 {listItems}개까지만 사용하세요"
 
 #: src/components/pages/RegisterAccountSection.tsx
 #: src/components/pages/ServerSettingsPage.tsx
@@ -6346,6 +6510,10 @@ msgstr "{nick} 님과의 메시지는 암호화되어 있습니다. 이 파일�
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your personal website"
 msgstr "개인 웹사이트"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Your plugins run in another Obby tab."
+msgstr "플러그인이 다른 Obby 탭에서 실행 중입니다."
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your preferred color code"

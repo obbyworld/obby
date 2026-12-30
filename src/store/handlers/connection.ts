@@ -518,7 +518,7 @@ export function registerConnectionHandlers(store: StoreApi<AppState>): void {
       for (const ch of reconnectedServer.channels) {
         if (!ch.chathistoryRequested && !ch.needsKey)
           sendOpenChatFirst(state, serverId, ch.name, () =>
-            ircClient.loadLatestHistory(serverId, ch.name),
+            ircClient.loadHistoryOrMembers(serverId, ch.name),
           );
       }
     }, 50);

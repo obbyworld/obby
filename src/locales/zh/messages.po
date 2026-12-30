@@ -456,6 +456,7 @@ msgstr "活动"
 
 #: src/components/pages/TwoFactorPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/settings/CustomMentionsField.tsx
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Add"
@@ -510,6 +511,11 @@ msgstr "添加例外"
 msgid "Add exception mask (e.g., nick!*@*, *!*@host.com)"
 msgstr "添加例外掩码（例如 nick!*@*, *!*@host.com）"
 
+#: src/components/ui/PluginsScreen.tsx
+#: src/components/ui/PluginsScreen.tsx
+msgid "Add from a GitHub address"
+msgstr "从 GitHub 地址添加"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add invitation"
 msgstr "添加邀请"
@@ -521,6 +527,14 @@ msgstr "添加邀请掩码（例如 nick!*@*, *!*@host.com）"
 #: src/components/ui/AddServerModal.tsx
 msgid "Add IRC Server"
 msgstr "添加 IRC 服务器"
+
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "在成员菜单中添加项目"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "添加自己的页面"
 
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +564,10 @@ msgstr "添加规则，设定要监视的活动以及超过阈值时的处理方
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "添加服务器"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "添加斜杠命令"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -699,6 +717,22 @@ msgstr "您确定要删除此消息吗？此操作无法撤销。"
 msgid "Ask a channel operator to change this list."
 msgstr "请让频道管理员修改此列表。"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author for a smaller plugin, this one is over 2 MB"
+msgstr "请让作者缩小插件，当前插件超过 2 MB"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix \"{detail}\" in obby-plugin.json"
+msgstr "请让作者修复 obby-plugin.json 中的“{detail}”"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix {detail}, it is not valid JSON"
+msgstr "请让作者修复 {detail}，它不是有效的 JSON"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix the plugin list in obby-plugins.json"
+msgstr "请让作者修复 obby-plugins.json 中的插件列表"
+
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "Ask the server admin to advertise a backend URL (draft/authtoken or obby.world/FILEHOST) to manage packs."
 msgstr "请服务器管理员公布后端 URL（draft/authtoken 或 obby.world/FILEHOST），以便管理表情包。"
@@ -783,6 +817,10 @@ msgstr "连接时自动以操作员身份认证"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Automatically switch to single line for short messages"
 msgstr "短消息自动切换到单行"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Available"
+msgstr "可安装"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 #: src/lib/settings/definitions/allSettings.ts
@@ -948,10 +986,6 @@ msgstr "机器人"
 msgid "BOT"
 msgstr "BOT"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Bot Builder"
-msgstr "机器人构建器"
-
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
 msgstr "机器人命令"
@@ -990,8 +1024,8 @@ msgstr "浏览器未提供 WebAuthn"
 msgid "Browsers only reveal your speakers once you have allowed access to a microphone or camera. Nothing is recorded."
 msgstr "浏览器只有在您允许访问麦克风或摄像头后，才会显示您的扬声器。不会录制任何内容。"
 
-#. placeholder {0}: plugin.author
-#: src/components/ui/PluginsScreen.tsx
+#. placeholder {0}: plugin.manifest.author
+#: src/components/ui/plugins/PluginSummary.tsx
 msgid "by {0}"
 msgstr "作者：{0}"
 
@@ -1029,6 +1063,7 @@ msgstr "无法删除你的最后一个 2FA 凭据"
 #: src/components/ui/InviteUserModal.tsx
 #: src/components/ui/LocationShareModal.tsx
 #: src/components/ui/ModerationModal.tsx
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/RegionSelectOverlay.tsx
 #: src/components/ui/RemoveServerConfirmModal.tsx
 #: src/components/ui/settings/HistoryUsageField.tsx
@@ -1188,10 +1223,6 @@ msgstr "频道属性"
 msgid "Channel settings"
 msgstr "频道设置"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Channel Stats"
-msgstr "频道统计"
-
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
 msgstr "要加入的频道（#名称）"
@@ -1228,9 +1259,25 @@ msgstr "聊天"
 msgid "Chats and networks"
 msgstr "聊天和网络"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check the address, that repo has no Obby plugin"
+msgstr "请检查地址，该仓库中没有 Obby 插件"
+
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "请检查验证码后重试"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your connection and try again, GitHub did not answer"
+msgstr "GitHub 没有响应，请检查网络连接后重试"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your free disk space and try again, Obby could not save this plugin"
+msgstr "Obby 无法保存此插件，请检查磁盘可用空间后重试"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "请检查磁盘可用空间后重试。Obby 无法保存对插件的这项更改。"
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1413,10 +1460,6 @@ msgstr "验证码"
 msgid "Code accepted."
 msgstr "代码已接受。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Code Snippets"
-msgstr "代码片段"
-
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1440,9 +1483,9 @@ msgstr "颜色"
 msgid "Color & Formatting"
 msgstr "颜色与格式"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Coming soon"
-msgstr "即将推出"
+#: src/components/chat/completionProviders.tsx
+msgid "Command from a plugin"
+msgstr "来自插件的命令"
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1913,10 +1956,6 @@ msgstr "描述（可选，例如 \"第三季度 Beta 测试者\"）"
 msgid "Description (optional)"
 msgstr "描述（可选）"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Design your own colors and share them as themes."
-msgstr "设计你自己的配色并作为主题分享。"
-
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
 msgid "Device names are hidden until you allow camera access."
@@ -2279,6 +2318,10 @@ msgstr "请为频道范围的表情包输入频道名称。"
 msgid "Enter a channel to send users to when they cannot join this one. Leave empty to disable."
 msgstr "输入一个频道，当用户无法加入此频道时将其转到该频道。留空则停用。"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Enter a GitHub address, such as github.com/name/repo"
+msgstr "请输入 GitHub 地址，例如 github.com/name/repo"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Enter a name with any spaces, emoji, or symbols. IRC commands still use the real name ({channelName})."
 msgstr "可包含空格、表情或符号。IRC 命令仍使用真实名称（{channelName}）。"
@@ -2403,13 +2446,13 @@ msgstr "输入要邀请的用户名"
 msgid "Enter your account name. We'll email a 6-digit recovery code to the verified address on file."
 msgstr "输入你的账户名称。我们会将 6 位恢复码发送到已验证的邮箱地址。"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Errors"
+msgstr "错误"
+
 #: src/components/ui/QuickActions.tsx
 msgid "esc to close"
 msgstr "esc 关闭"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Event Planner"
-msgstr "活动策划"
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2661,10 +2704,6 @@ msgstr "常规"
 msgid "General Support Channel"
 msgstr "通用支持频道"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Get notified when someone says the words you follow."
-msgstr "有人说出你关注的词时收到通知。"
-
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
 msgstr "GIF"
@@ -2842,9 +2881,15 @@ msgstr "输入"
 msgid "Insert emoji"
 msgstr "插入表情"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Install"
 msgstr "安装"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Install {0}?"
+msgstr "安装 {0}？"
 
 #: src/components/ui/settings/PushMethodField.tsx
 msgid "Install a UnifiedPush app first"
@@ -2853,6 +2898,10 @@ msgstr "请先安装 UnifiedPush 应用"
 #: src/components/ui/UpdateModal.tsx
 msgid "Install and restart"
 msgstr "安装并重启"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Installed"
+msgstr "已安装"
 
 #: src/lib/settings/registry.ts
 msgid "Invalid format"
@@ -2937,6 +2986,22 @@ msgstr "IRC 服务器："
 msgid "is now known as **{newNick}**"
 msgstr "现在称为 **{newNick}**"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It can"
+msgstr "它可以"
+
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "It can read messages and send them on to other people."
+msgstr "它可以读取消息并将其转发给他人。"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It now also wants to"
+msgstr "它现在还想要"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Its script never starts the plugin"
+msgstr "它的脚本从未启动插件"
+
 #: src/components/message/JsonLogMessage.tsx
 #: src/components/pages/ChannelBrowser.tsx
 #: src/components/ui/ChannelKeyModal.tsx
@@ -3017,14 +3082,14 @@ msgstr "保持 Obby 打开以接收通知"
 msgid "Keep the channel after everyone leaves. Only IRCops can set this."
 msgstr "所有人离开后保留频道。只有 IRCop 可以设置。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Keyword Alerts"
-msgstr "关键词提醒"
-
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "踢出用户"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "以您的身份踢出、封禁、警告用户和更改模式"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3134,10 +3199,6 @@ msgstr "通过 {0} 关联"
 msgid "Live"
 msgstr "直播中"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Live Translate"
-msgstr "实时翻译"
-
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
 msgstr "加载更多结果"
@@ -3219,10 +3280,6 @@ msgstr "链路安全级别较低（级别 {securityLevel}）"
 #: src/components/voice/VoiceDock.tsx
 msgid "Lower hand"
 msgstr "放下手"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Make simple bots that answer commands, with no code."
-msgstr "无需代码，创建能响应命令的简单机器人。"
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -3835,6 +3892,11 @@ msgstr "尚无上游网络。"
 msgid "No viewers yet."
 msgstr "暂无观众。"
 
+#. placeholder {0}: source.repo
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Nobody reviewed this plugin. Install it only if you trust {0}."
+msgstr "此插件未经任何人审核。仅当您信任 {0} 时才安装。"
+
 #: src/components/layout/VoiceChannelView.tsx
 msgid "Nobody's here. Ask someone to /join {channelName}."
 msgstr "这里还没有人。邀请他人输入 /join {channelName} 加入。"
@@ -3904,7 +3966,24 @@ msgstr "Obby"
 msgid "Obby - Bringing IRC to the future"
 msgstr "Obby - 将 IRC 带入未来"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby could not open the data it saved"
+msgstr "Obby 无法打开它保存的数据"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it did not answer"
+msgstr "它没有响应，Obby 已将其停止"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it made too many calls"
+msgstr "它调用次数过多，Obby 已将其停止"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it sent an invalid message"
+msgstr "它发送了无效消息，Obby 已将其停止"
+
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 msgid "Off"
 msgstr "关"
 
@@ -3926,6 +4005,10 @@ msgstr "确定"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "on"
 msgstr "开启"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "One per line"
+msgstr "每行一个"
 
 #: src/components/layout/ChatHeader.tsx
 #: src/components/layout/MemberList.tsx
@@ -4131,10 +4214,6 @@ msgstr "密码已更新。现在可以登录。"
 msgid "Passwords don't match."
 msgstr "两次输入的密码不一致。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Paste code with syntax highlighting and line numbers."
-msgstr "粘贴带语法高亮和行号的代码。"
-
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
 msgstr "模式已存在"
@@ -4178,6 +4257,10 @@ msgstr "永久"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Permanent channel (+P)"
 msgstr "永久频道 (+P)"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Permissions"
+msgstr "权限"
 
 #: src/components/ui/CameraCaptureModal.tsx
 #: src/components/ui/CameraCaptureModal.tsx
@@ -4259,7 +4342,13 @@ msgstr "请输入用户名"
 msgid "Please wait..."
 msgstr "请稍候..."
 
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "插件 {name}：{0}"
+
 #: src/components/layout/ChannelList.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
 msgstr "插件"
@@ -4422,9 +4511,13 @@ msgstr "对此消息做出了回应"
 msgid "Read all"
 msgstr "阅读全部"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Read every message in your own language."
-msgstr "用你自己的语言阅读每条消息。"
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "读取您所在频道的消息"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "读取您收到的私信"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4575,6 +4668,8 @@ msgstr "更新说明"
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 msgid "Remove"
 msgstr "移除"
 
@@ -4582,6 +4677,11 @@ msgstr "移除"
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Remove \"{0}\"? You will no longer be able to use it as a second factor."
 msgstr "删除 \"{0}\"？你将无法再将其用作第二重验证。"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Remove {0}?"
+msgstr "移除 {0}？"
 
 #: src/components/ui/ModerationModal.tsx
 msgid "Remove {username} from the channel"
@@ -4718,6 +4818,10 @@ msgstr "规则"
 msgid "Run {name}?"
 msgstr "运行 {name}?"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Run them in this tab"
+msgstr "在此标签页中运行"
+
 #: src/components/ui/WorkflowStatusBadge.tsx
 #: src/components/ui/WorkflowStepRow.tsx
 msgid "running"
@@ -4789,10 +4893,6 @@ msgstr "正在保存..."
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Scan this QR code with your authenticator app, then confirm with the 6-digit code it shows."
 msgstr "用验证器应用扫描此二维码，然后输入它显示的 6 位验证码确认。"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Schedule meetups and remind the channel before they start."
-msgstr "安排聚会并在开始前提醒频道。"
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4907,6 +5007,14 @@ msgstr "安全组"
 msgid "Security Warning"
 msgstr "安全警告"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "See all plugins"
+msgstr "查看所有插件"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "See changes"
+msgstr "查看更改"
+
 #: src/components/layout/ChannelContextMenu.tsx
 #: src/components/layout/ChatHeader.tsx
 msgid "See channel info"
@@ -4922,9 +5030,9 @@ msgstr "查看资料"
 msgid "See viewers"
 msgstr "查看观众"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "See who talks most and when your channel is busy."
-msgstr "查看谁发言最多以及频道何时最活跃。"
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "查看您的网络、频道、成员及其动态"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4981,6 +5089,10 @@ msgstr "发送消息"
 msgid "Send Message"
 msgstr "发送消息"
 
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "以您的身份发送消息、加入和退出频道"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
 msgstr "立即使用上方的名称和密码发送 OPER。"
@@ -5012,6 +5124,10 @@ msgstr "发送中"
 #: src/components/ui/PasswordRecoveryModal.tsx
 msgid "Sending…"
 msgstr "正在发送…"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Sent as you"
+msgstr "以您的身份发送的内容"
 
 #: src/components/ui/UploadProgressBar.tsx
 msgid "Sent unencrypted because OTR encrypts text only"
@@ -5174,6 +5290,7 @@ msgstr "正在设置…"
 
 #: src/components/pages/pageSections.tsx
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 #: src/components/ui/QuickActions/gotoResults.ts
 #: src/components/ui/QuickActions/pageTargets.ts
 #: src/components/ui/QuickActions/resultMeta.tsx
@@ -5231,6 +5348,10 @@ msgstr "显示评论 ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "在机器人菜单中显示"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "在您的聊天中显示它自己的消息行"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5428,6 +5549,10 @@ msgstr "停止直播"
 msgid "Stop video"
 msgstr "关闭视频"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Stopped"
+msgstr "已停止"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Stored passwords"
 msgstr "已保存的密码"
@@ -5553,9 +5678,9 @@ msgstr "服务器拒绝了你的加入。请检查频道模式后重试。"
 msgid "The user will receive an invitation to join {channelName}."
 msgstr "用户将收到加入 {channelName} 的邀请。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Theme Studio"
-msgstr "主题工作室"
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This also deletes everything the plugin saved."
+msgstr "这也会删除该插件保存的所有内容。"
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."
@@ -5634,6 +5759,10 @@ msgstr "此网络"
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "This pack has no emoji yet. Add one above."
 msgstr "此表情包还没有表情。请在上方添加。"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This plugin stopped. Turn it off and on to restart it."
+msgstr "此插件已停止。请关闭后重新开启以重启它。"
 
 #: src/components/ui/BouncerNetworkDisconnectConfirmModal.tsx
 msgid "This removes the network from your soju bouncer. To use it again, you'll need to add it back."
@@ -5752,6 +5881,10 @@ msgstr "受信任来源"
 msgid "Try again"
 msgstr "重试"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Try again in an hour, GitHub is limiting requests"
+msgstr "GitHub 正在限制请求，请一小时后重试"
+
 #: src/lib/mediaUpload.ts
 msgid "Try the upload again."
 msgstr "请重新上传。"
@@ -5771,6 +5904,11 @@ msgstr "打开手电筒"
 #: src/components/pages/SettingsPage.tsx
 msgid "Turn off media previews."
 msgstr "关闭媒体预览。"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Turn on {0}"
+msgstr "开启 {0}"
 
 #: src/components/ui/settings/HistoryUsageField.tsx
 msgid "Turn on Keep chat history to start saving"
@@ -5849,9 +5987,22 @@ msgstr "取消置顶私聊"
 msgid "Unpin this private message conversation"
 msgstr "取消置顶此私信对话"
 
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "unreviewed"
+msgstr "未审核"
+
 #: src/components/layout/BotPane.tsx
 msgid "Unsuspend"
 msgstr "取消停用"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update"
+msgstr "更新"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update {0}?"
+msgstr "更新 {0}？"
 
 #: src/components/ui/UpdateModal.tsx
 msgid "Update available"
@@ -5860,6 +6011,15 @@ msgstr "有可用更新"
 #: src/components/ui/UpdateModal.tsx
 msgid "Update failed. Please try again."
 msgstr "更新失败，请重试。"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Update Obby to use this plugin"
+msgstr "请更新 Obby 以使用此插件"
+
+#. placeholder {0}: update.manifest.version
+#: src/components/ui/PluginsScreen.tsx
+msgid "Update to {0}"
+msgstr "更新到 {0}"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Upload an image or enter a URL. Use {sizeToken} in the URL for dynamic sizing."
@@ -5909,6 +6069,10 @@ msgstr "使用安全的 WebSocket 端口。"
 #: src/components/pages/SettingsPage.tsx
 msgid "Use a server with IRCv3 METADATA to set your avatar, display name, and status."
 msgstr "使用支持 IRCv3 METADATA 的服务器设置头像、显示名称和状态。"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Use at most {listItems} lines of {listItem} characters to save this"
+msgstr "最多使用 {listItems} 行、每行 {listItem} 个字符才能保存"
 
 #: src/components/pages/RegisterAccountSection.tsx
 #: src/components/pages/ServerSettingsPage.tsx
@@ -6346,6 +6510,10 @@ msgstr "你与 {nick} 的消息已加密。这些文件太大无法加密，将�
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your personal website"
 msgstr "您的个人网站"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Your plugins run in another Obby tab."
+msgstr "您的插件正在另一个 Obby 标签页中运行。"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your preferred color code"

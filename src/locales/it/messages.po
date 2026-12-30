@@ -456,6 +456,7 @@ msgstr "Attività"
 
 #: src/components/pages/TwoFactorPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/settings/CustomMentionsField.tsx
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Add"
@@ -510,6 +511,11 @@ msgstr "Aggiungi eccezione"
 msgid "Add exception mask (e.g., nick!*@*, *!*@host.com)"
 msgstr "Aggiungi maschera di eccezione (es. nick!*@*, *!*@host.com)"
 
+#: src/components/ui/PluginsScreen.tsx
+#: src/components/ui/PluginsScreen.tsx
+msgid "Add from a GitHub address"
+msgstr "Aggiungi da un indirizzo GitHub"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add invitation"
 msgstr "Aggiungi invito"
@@ -521,6 +527,14 @@ msgstr "Aggiungi maschera di invito (es. nick!*@*, *!*@host.com)"
 #: src/components/ui/AddServerModal.tsx
 msgid "Add IRC Server"
 msgstr "Aggiungi server IRC"
+
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Aggiungere voci al menu dei membri"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Aggiungere una propria pagina"
 
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +564,10 @@ msgstr "Aggiungi regole che stabiliscono quale attività monitorare e cosa fare 
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Aggiungi server"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Aggiungere comandi slash"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -699,6 +717,22 @@ msgstr "Sei sicuro di voler eliminare questo messaggio? Questa azione non può e
 msgid "Ask a channel operator to change this list."
 msgstr "Chiedi a un operatore del canale di modificare questa lista."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author for a smaller plugin, this one is over 2 MB"
+msgstr "Chiedi all'autore un plugin più piccolo, questo supera i 2 MB"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix \"{detail}\" in obby-plugin.json"
+msgstr "Chiedi all'autore di correggere \"{detail}\" in obby-plugin.json"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix {detail}, it is not valid JSON"
+msgstr "Chiedi all'autore di correggere {detail}, non è un JSON valido"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix the plugin list in obby-plugins.json"
+msgstr "Chiedi all'autore di correggere l'elenco dei plugin in obby-plugins.json"
+
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "Ask the server admin to advertise a backend URL (draft/authtoken or obby.world/FILEHOST) to manage packs."
 msgstr "Chiedi all'amministratore del server di pubblicare un URL backend (draft/authtoken o obby.world/FILEHOST) per gestire i pacchetti."
@@ -783,6 +817,10 @@ msgstr "Autentica automaticamente come operatore alla connessione"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Automatically switch to single line for short messages"
 msgstr "Passa automaticamente a riga singola per messaggi brevi"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Available"
+msgstr "Disponibili"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 #: src/lib/settings/definitions/allSettings.ts
@@ -948,10 +986,6 @@ msgstr "Bot"
 msgid "BOT"
 msgstr "BOT"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Bot Builder"
-msgstr "Crea bot"
-
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
 msgstr "Comandi bot"
@@ -990,8 +1024,8 @@ msgstr "Il browser non espone WebAuthn"
 msgid "Browsers only reveal your speakers once you have allowed access to a microphone or camera. Nothing is recorded."
 msgstr "I browser rivelano i tuoi altoparlanti solo dopo che hai consentito l'accesso al microfono o alla videocamera. Non viene registrato nulla."
 
-#. placeholder {0}: plugin.author
-#: src/components/ui/PluginsScreen.tsx
+#. placeholder {0}: plugin.manifest.author
+#: src/components/ui/plugins/PluginSummary.tsx
 msgid "by {0}"
 msgstr "di {0}"
 
@@ -1029,6 +1063,7 @@ msgstr "Impossibile rimuovere l'ultima credenziale 2FA"
 #: src/components/ui/InviteUserModal.tsx
 #: src/components/ui/LocationShareModal.tsx
 #: src/components/ui/ModerationModal.tsx
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/RegionSelectOverlay.tsx
 #: src/components/ui/RemoveServerConfirmModal.tsx
 #: src/components/ui/settings/HistoryUsageField.tsx
@@ -1188,10 +1223,6 @@ msgstr "Proprietà del canale"
 msgid "Channel settings"
 msgstr "Impostazioni del canale"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Channel Stats"
-msgstr "Statistiche del canale"
-
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
 msgstr "Canale a cui unirsi (#nome)"
@@ -1228,9 +1259,25 @@ msgstr "Chat"
 msgid "Chats and networks"
 msgstr "Chat e reti"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check the address, that repo has no Obby plugin"
+msgstr "Controlla l'indirizzo, quel repository non contiene alcun plugin per Obby"
+
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Controlla il codice e riprova"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your connection and try again, GitHub did not answer"
+msgstr "Controlla la connessione e riprova, GitHub non ha risposto"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your free disk space and try again, Obby could not save this plugin"
+msgstr "Controlla lo spazio libero su disco e riprova, Obby non è riuscito a salvare questo plugin"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Controlla lo spazio libero su disco e riprova. Obby non è riuscito a salvare questa modifica ai tuoi plugin."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1413,10 +1460,6 @@ msgstr "Codice"
 msgid "Code accepted."
 msgstr "Codice accettato."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Code Snippets"
-msgstr "Frammenti di codice"
-
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1440,9 +1483,9 @@ msgstr "Colore"
 msgid "Color & Formatting"
 msgstr "Colore e formattazione"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Coming soon"
-msgstr "Prossimamente"
+#: src/components/chat/completionProviders.tsx
+msgid "Command from a plugin"
+msgstr "Comando di un plugin"
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1913,10 +1956,6 @@ msgstr "Descrizione (opzionale, es. \"Beta tester Q3\")"
 msgid "Description (optional)"
 msgstr "Descrizione (facoltativa)"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Design your own colors and share them as themes."
-msgstr "Crea i tuoi colori e condividili come temi."
-
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
 msgid "Device names are hidden until you allow camera access."
@@ -2279,6 +2318,10 @@ msgstr "Inserisci un nome di canale per i pacchetti limitati al canale."
 msgid "Enter a channel to send users to when they cannot join this one. Leave empty to disable."
 msgstr "Inserisci un canale a cui inviare gli utenti che non possono entrare in questo. Lascia vuoto per disattivare."
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Enter a GitHub address, such as github.com/name/repo"
+msgstr "Inserisci un indirizzo GitHub, ad esempio github.com/name/repo"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Enter a name with any spaces, emoji, or symbols. IRC commands still use the real name ({channelName})."
 msgstr "Inserisci un nome con spazi, emoji o simboli. I comandi IRC usano comunque il nome reale ({channelName})."
@@ -2403,13 +2446,13 @@ msgstr "Inserisci il nome utente da invitare"
 msgid "Enter your account name. We'll email a 6-digit recovery code to the verified address on file."
 msgstr "Inserisci il nome del tuo account. Invieremo un codice di recupero a 6 cifre all'indirizzo verificato registrato."
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Errors"
+msgstr "Errori"
+
 #: src/components/ui/QuickActions.tsx
 msgid "esc to close"
 msgstr "esc per chiudere"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Event Planner"
-msgstr "Pianificatore di eventi"
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2661,10 +2704,6 @@ msgstr "Generale"
 msgid "General Support Channel"
 msgstr "Canale di supporto generale"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Get notified when someone says the words you follow."
-msgstr "Ricevi un avviso quando qualcuno scrive le parole che segui."
-
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
 msgstr "GIF"
@@ -2842,9 +2881,15 @@ msgstr "Input"
 msgid "Insert emoji"
 msgstr "Inserisci emoji"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Install"
 msgstr "Installa"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Install {0}?"
+msgstr "Installare {0}?"
 
 #: src/components/ui/settings/PushMethodField.tsx
 msgid "Install a UnifiedPush app first"
@@ -2853,6 +2898,10 @@ msgstr "Installa prima un'app UnifiedPush"
 #: src/components/ui/UpdateModal.tsx
 msgid "Install and restart"
 msgstr "Installa e riavvia"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Installed"
+msgstr "Installati"
 
 #: src/lib/settings/registry.ts
 msgid "Invalid format"
@@ -2937,6 +2986,22 @@ msgstr "Server IRC:"
 msgid "is now known as **{newNick}**"
 msgstr "ora è conosciuto come **{newNick}**"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It can"
+msgstr "Può"
+
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "It can read messages and send them on to other people."
+msgstr "Può leggere messaggi e inoltrarli ad altre persone."
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It now also wants to"
+msgstr "Ora vuole anche"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Its script never starts the plugin"
+msgstr "Il suo script non avvia mai il plugin"
+
 #: src/components/message/JsonLogMessage.tsx
 #: src/components/pages/ChannelBrowser.tsx
 #: src/components/ui/ChannelKeyModal.tsx
@@ -3017,14 +3082,14 @@ msgstr "Tieni Obby aperto per ricevere notifiche"
 msgid "Keep the channel after everyone leaves. Only IRCops can set this."
 msgstr "Mantieni il canale dopo che tutti sono usciti. Solo gli IRCop possono impostarlo."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Keyword Alerts"
-msgstr "Avvisi per parole chiave"
-
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Espelli utente"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Espellere, bannare, avvisare e cambiare modalità a tuo nome"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3134,10 +3199,6 @@ msgstr "Collega con {0}"
 msgid "Live"
 msgstr "In diretta"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Live Translate"
-msgstr "Traduzione dal vivo"
-
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
 msgstr "Carica altri risultati"
@@ -3219,10 +3280,6 @@ msgstr "Sicurezza link bassa (Livello {securityLevel})"
 #: src/components/voice/VoiceDock.tsx
 msgid "Lower hand"
 msgstr "Abbassa la mano"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Make simple bots that answer commands, with no code."
-msgstr "Crea bot semplici che rispondono ai comandi, senza codice."
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -3835,6 +3892,11 @@ msgstr "Ancora nessuna rete upstream."
 msgid "No viewers yet."
 msgstr "Ancora nessuno spettatore."
 
+#. placeholder {0}: source.repo
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Nobody reviewed this plugin. Install it only if you trust {0}."
+msgstr "Nessuno ha controllato questo plugin. Installalo solo se ti fidi di {0}."
+
 #: src/components/layout/VoiceChannelView.tsx
 msgid "Nobody's here. Ask someone to /join {channelName}."
 msgstr "Non c'è nessuno qui. Chiedi a qualcuno di eseguire /join {channelName}."
@@ -3904,7 +3966,24 @@ msgstr "Obby"
 msgid "Obby - Bringing IRC to the future"
 msgstr "Obby - Portare IRC nel futuro"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby could not open the data it saved"
+msgstr "Obby non è riuscito ad aprire i dati che aveva salvato"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it did not answer"
+msgstr "Obby lo ha arrestato perché non rispondeva"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it made too many calls"
+msgstr "Obby lo ha arrestato perché faceva troppe chiamate"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it sent an invalid message"
+msgstr "Obby lo ha arrestato perché ha inviato un messaggio non valido"
+
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 msgid "Off"
 msgstr "Disattivato"
 
@@ -3926,6 +4005,10 @@ msgstr "OK"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "on"
 msgstr "attivo"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "One per line"
+msgstr "Uno per riga"
 
 #: src/components/layout/ChatHeader.tsx
 #: src/components/layout/MemberList.tsx
@@ -4131,10 +4214,6 @@ msgstr "Password aggiornata. Ora puoi accedere."
 msgid "Passwords don't match."
 msgstr "Le password non corrispondono."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Incolla codice con evidenziazione della sintassi e numeri di riga."
-
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
 msgstr "Il pattern esiste già"
@@ -4178,6 +4257,10 @@ msgstr "Permanente"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Permanent channel (+P)"
 msgstr "Canale permanente (+P)"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Permissions"
+msgstr "Autorizzazioni"
 
 #: src/components/ui/CameraCaptureModal.tsx
 #: src/components/ui/CameraCaptureModal.tsx
@@ -4259,7 +4342,13 @@ msgstr "Inserisci un nome utente"
 msgid "Please wait..."
 msgstr "Attendere..."
 
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Plugin {name}: {0}"
+
 #: src/components/layout/ChannelList.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
 msgstr "Plugin"
@@ -4422,9 +4511,13 @@ msgstr "ha reagito a questo messaggio"
 msgid "Read all"
 msgstr "Leggi tutto"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Read every message in your own language."
-msgstr "Leggi ogni messaggio nella tua lingua."
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Leggere i messaggi nei tuoi canali"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Leggere i messaggi privati che ricevi"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4575,6 +4668,8 @@ msgstr "Note di rilascio"
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 msgid "Remove"
 msgstr "Rimuovi"
 
@@ -4582,6 +4677,11 @@ msgstr "Rimuovi"
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Remove \"{0}\"? You will no longer be able to use it as a second factor."
 msgstr "Rimuovere \"{0}\"? Non potrai più usarla come secondo fattore."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Remove {0}?"
+msgstr "Rimuovere {0}?"
 
 #: src/components/ui/ModerationModal.tsx
 msgid "Remove {username} from the channel"
@@ -4718,6 +4818,10 @@ msgstr "Regole"
 msgid "Run {name}?"
 msgstr "Eseguire {name}?"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Run them in this tab"
+msgstr "Eseguili in questa scheda"
+
 #: src/components/ui/WorkflowStatusBadge.tsx
 #: src/components/ui/WorkflowStepRow.tsx
 msgid "running"
@@ -4789,10 +4893,6 @@ msgstr "Salvataggio..."
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Scan this QR code with your authenticator app, then confirm with the 6-digit code it shows."
 msgstr "Scansiona questo codice QR con la tua app di autenticazione, poi conferma con il codice a 6 cifre che mostra."
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Schedule meetups and remind the channel before they start."
-msgstr "Pianifica incontri e ricordali al canale prima dell'inizio."
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4907,6 +5007,14 @@ msgstr "Gruppi di sicurezza"
 msgid "Security Warning"
 msgstr "Avviso di sicurezza"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "See all plugins"
+msgstr "Vedi tutti i plugin"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "See changes"
+msgstr "Vedi le modifiche"
+
 #: src/components/layout/ChannelContextMenu.tsx
 #: src/components/layout/ChatHeader.tsx
 msgid "See channel info"
@@ -4922,9 +5030,9 @@ msgstr "Vedi profilo"
 msgid "See viewers"
 msgstr "Vedi spettatori"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "See who talks most and when your channel is busy."
-msgstr "Scopri chi scrive di più e quando il canale è attivo."
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Vedere le tue reti, i canali, i membri e cosa fanno"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4981,6 +5089,10 @@ msgstr "Invia messaggio"
 msgid "Send Message"
 msgstr "Invia messaggio"
 
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Inviare messaggi, entrare nei canali e uscirne a tuo nome"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
 msgstr "Invia OPER con il nome e la password qui sopra ora."
@@ -5012,6 +5124,10 @@ msgstr "Invio in corso"
 #: src/components/ui/PasswordRecoveryModal.tsx
 msgid "Sending…"
 msgstr "Invio…"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Sent as you"
+msgstr "Inviati a tuo nome"
 
 #: src/components/ui/UploadProgressBar.tsx
 msgid "Sent unencrypted because OTR encrypts text only"
@@ -5174,6 +5290,7 @@ msgstr "Impostazione…"
 
 #: src/components/pages/pageSections.tsx
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 #: src/components/ui/QuickActions/gotoResults.ts
 #: src/components/ui/QuickActions/pageTargets.ts
 #: src/components/ui/QuickActions/resultMeta.tsx
@@ -5231,6 +5348,10 @@ msgstr "Mostra commenti ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Mostra nel menu dei bot"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Mostrare righe proprie nelle tue chat"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5428,6 +5549,10 @@ msgstr "Interrompi la trasmissione"
 msgid "Stop video"
 msgstr "Interrompi video"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Stopped"
+msgstr "Arrestato"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Stored passwords"
 msgstr "Password salvate"
@@ -5553,9 +5678,9 @@ msgstr "Il server ha rifiutato il tuo ingresso. Controlla le modalità del canal
 msgid "The user will receive an invitation to join {channelName}."
 msgstr "L'utente riceverà un invito per unirsi a {channelName}."
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Theme Studio"
-msgstr "Studio temi"
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This also deletes everything the plugin saved."
+msgstr "Questo elimina anche tutto ciò che il plugin ha salvato."
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."
@@ -5634,6 +5759,10 @@ msgstr "Questa rete"
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "This pack has no emoji yet. Add one above."
 msgstr "Questo pacchetto non ha ancora emoji. Aggiungine una qui sopra."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This plugin stopped. Turn it off and on to restart it."
+msgstr "Questo plugin si è arrestato. Disattivalo e riattivalo per riavviarlo."
 
 #: src/components/ui/BouncerNetworkDisconnectConfirmModal.tsx
 msgid "This removes the network from your soju bouncer. To use it again, you'll need to add it back."
@@ -5752,6 +5881,10 @@ msgstr "Fonti attendibili"
 msgid "Try again"
 msgstr "Riprova"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Try again in an hour, GitHub is limiting requests"
+msgstr "Riprova tra un'ora, GitHub sta limitando le richieste"
+
 #: src/lib/mediaUpload.ts
 msgid "Try the upload again."
 msgstr "Riprova il caricamento."
@@ -5771,6 +5904,11 @@ msgstr "Accendi la torcia"
 #: src/components/pages/SettingsPage.tsx
 msgid "Turn off media previews."
 msgstr "Disattiva le anteprime dei contenuti."
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Turn on {0}"
+msgstr "Attiva {0}"
 
 #: src/components/ui/settings/HistoryUsageField.tsx
 msgid "Turn on Keep chat history to start saving"
@@ -5849,9 +5987,22 @@ msgstr "Rimuovi fissaggio chat privata"
 msgid "Unpin this private message conversation"
 msgstr "Rimuovi il fissaggio di questa conversazione privata"
 
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "unreviewed"
+msgstr "non controllato"
+
 #: src/components/layout/BotPane.tsx
 msgid "Unsuspend"
 msgstr "Riattiva"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update"
+msgstr "Aggiorna"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update {0}?"
+msgstr "Aggiornare {0}?"
 
 #: src/components/ui/UpdateModal.tsx
 msgid "Update available"
@@ -5860,6 +6011,15 @@ msgstr "Aggiornamento disponibile"
 #: src/components/ui/UpdateModal.tsx
 msgid "Update failed. Please try again."
 msgstr "Aggiornamento non riuscito. Riprova."
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Update Obby to use this plugin"
+msgstr "Aggiorna Obby per usare questo plugin"
+
+#. placeholder {0}: update.manifest.version
+#: src/components/ui/PluginsScreen.tsx
+msgid "Update to {0}"
+msgstr "Aggiorna alla {0}"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Upload an image or enter a URL. Use {sizeToken} in the URL for dynamic sizing."
@@ -5909,6 +6069,10 @@ msgstr "Usa una porta websocket sicura."
 #: src/components/pages/SettingsPage.tsx
 msgid "Use a server with IRCv3 METADATA to set your avatar, display name, and status."
 msgstr "Usa un server con IRCv3 METADATA per impostare avatar, nome visualizzato e stato."
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Use at most {listItems} lines of {listItem} characters to save this"
+msgstr "Usa al massimo {listItems} righe di {listItem} caratteri per salvare"
 
 #: src/components/pages/RegisterAccountSection.tsx
 #: src/components/pages/ServerSettingsPage.tsx
@@ -6346,6 +6510,10 @@ msgstr "I tuoi messaggi con {nick} sono cifrati. Questi file sono troppo grandi 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your personal website"
 msgstr "Il tuo sito web personale"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Your plugins run in another Obby tab."
+msgstr "I tuoi plugin sono in esecuzione in un'altra scheda di Obby."
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your preferred color code"

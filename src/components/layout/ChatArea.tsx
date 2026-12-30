@@ -81,6 +81,7 @@ import { confirmDestructive } from "../../lib/modal/ConfirmDialog";
 import { toggleNotificationSound } from "../../lib/notificationVolume";
 import { showOwnPrivateMessage } from "../../lib/ownPrivateMessage";
 import { isMac, isMobileDevice, isTauriMobile } from "../../lib/platformUtils";
+import { usePluginCommands } from "../../lib/plugins/commands";
 import { maxRecordingBytes } from "../../lib/recordingLimits";
 import {
   regionRecordingSupported,
@@ -902,10 +903,11 @@ export const ChatArea: React.FC<{
     () => nickProvider(completionUsers),
     [completionUsers],
   );
+  const pluginCommands = usePluginCommands();
   const slashCommandProvider = useMemo(
     () =>
       slashProvider(
-        slashSuggestions(selectedServer, selectedChannel),
+        slashSuggestions(selectedServer, selectedChannel, pluginCommands),
         (cmd) => {
           if (cmd.source.kind !== "bot") return;
           command.begin(cmd.source.botNick, {
@@ -915,7 +917,7 @@ export const ChatArea: React.FC<{
           });
         },
       ),
-    [selectedServer, selectedChannel, command.begin],
+    [selectedServer, selectedChannel, pluginCommands, command.begin],
   );
   const completionProviders = useMemo(
     () => [slashCommandProvider, emojiProvider(emojiItems), memberProvider],

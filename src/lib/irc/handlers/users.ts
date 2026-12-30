@@ -118,6 +118,7 @@ export function handleJoin(
     channelName,
     batchTag: mtags?.batch,
     time: mtags?.time,
+    host: getHostFromNuh(source) || undefined,
     account,
     realname,
   });
