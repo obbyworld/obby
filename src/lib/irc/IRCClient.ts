@@ -72,6 +72,7 @@ export interface EventMap {
     channelName: string;
     batchTag?: string;
     time?: string;
+    host?: string;
     account?: string; // From extended-join
     realname?: string; // From extended-join
   };
