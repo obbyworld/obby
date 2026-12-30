@@ -522,6 +522,14 @@ msgstr "Agregar máscara de invitación (p. ej., nick!*@*, *!*@host.com)"
 msgid "Add IRC Server"
 msgstr "Agregar servidor IRC"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Añadir elementos al menú de miembros"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Añadir su propia página"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "Añade reglas que definan qué actividad vigilar y qué hacer cuando se 
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Agregar servidor"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Añadir comandos slash"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "Creador de bots"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "Ajustes del canal"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "Estadísticas del canal"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "Chats y redes"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Revisa el código e inténtalo de nuevo"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Comprueba el espacio libre en disco e inténtalo de nuevo. Obby no ha podido guardar este cambio en tus plugins."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "Código aceptado."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "Fragmentos de código"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "Color y formato"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "Próximamente"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "Descripción (opcional)"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "Diseña tus propios colores y compártelos como temas."
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc para cerrar"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "Planificador de eventos"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "Canal de soporte general"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "Recibe avisos cuando alguien diga las palabras que sigues."
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "Mantener el canal después de que todos salgan. Solo los IRCops pueden e
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "Alertas de palabras clave"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Expulsar usuario"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Expulsar, banear, advertir y cambiar modos en tu nombre"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "En vivo"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "Traducción en vivo"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "Bajar la mano"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "Crea bots sencillos que respondan a comandos, sin código."
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "Las contraseñas no coinciden."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Pega código con resaltado de sintaxis y números de línea."
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "Por favor, introduce un nombre de usuario"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "Por favor espera..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Plugin {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "Leer todo"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "Lee cada mensaje en tu propio idioma."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Leer los mensajes de tus canales"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Leer los mensajes privados que recibes"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "Escanea este código QR con tu aplicación de autenticación y confirma 
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "Programa quedadas y recuérdaselo al canal antes de empezar."
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "Ver espectadores"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "Mira quién habla más y cuándo está activo tu canal."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Ver tus redes, canales, miembros y lo que hacen"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "Enviar mensaje"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "Enviar mensaje"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Enviar mensajes, entrar en canales y salir de ellos en tu nombre"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "Mostrar comentarios ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Mostrar en el menú de bots"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Mostrar sus propias líneas en tus chats"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "El usuario recibirá una invitación para unirse a {channelName}."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "Estudio de temas"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

@@ -522,6 +522,14 @@ msgstr "초대 마스크 추가 (예: nick!*@*, *!*@host.com)"
 msgid "Add IRC Server"
 msgstr "IRC 서버 추가"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "멤버 메뉴에 항목 추가"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "자체 페이지 추가"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "감시할 활동과 임계값을 넘었을 때의 동작을 정하는 �
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "서버 추가"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "슬래시 명령어 추가"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "봇 빌더"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "채널 설정"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "채널 통계"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "채팅 및 네트워크"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "코드를 확인하고 다시 시도하세요"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "디스크 여유 공간을 확인하고 다시 시도하세요. Obby가 플러그인 변경 사항을 저장할 수 없습니다."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "코드가 확인되었습니다."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "코드 스니펫"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "색상 및 서식"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "곧 출시"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "설명 (선택)"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "나만의 색상을 디자인하고 테마로 공유하세요."
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc 닫기"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "이벤트 플래너"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "일반 지원 채널"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "팔로우하는 단어를 누군가 말하면 알림을 받으세요."
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "모두 나간 후에도 채널을 유지합니다. IRCop만 설정할 �
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "키워드 알림"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "사용자 추방"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "내 이름으로 추방, 차단, 경고 및 모드 변경"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "라이브"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "실시간 번역"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "손 내리기"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "코드 없이 명령에 응답하는 간단한 봇을 만드세요."
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "비밀번호가 일치하지 않습니다."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "구문 강조와 줄 번호로 코드를 붙여넣으세요."
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "사용자 이름을 입력하세요"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "잠시만 기다려 주세요..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "플러그인 {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "모두 읽기"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "모든 메시지를 내 언어로 읽으세요."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "내 채널의 메시지 읽기"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "내가 받는 비공개 메시지 읽기"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "인증 앱으로 이 QR 코드를 스캔한 다음, 앱에 표시되는 
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "모임을 예약하고 시작 전에 채널에 알려주세요."
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "시청자 보기"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "누가 가장 많이 말하고 채널이 언제 붐비는지 확인하세요."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "내 네트워크, 채널, 멤버와 그 활동 보기"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "메시지 보내기"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "메시지 보내기"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "내 이름으로 메시지 보내기, 채널 참여 및 나가기"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "댓글 보기 ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "봇 메뉴에 표시"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "채팅에 자체 메시지 줄 표시"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "사용자가 {channelName} 참여 초대를 받게 됩니다."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "테마 스튜디오"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

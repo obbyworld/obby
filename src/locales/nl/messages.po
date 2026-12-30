@@ -522,6 +522,14 @@ msgstr "Uitnodigingsmasker toevoegen (bijv. nick!*@*, *!*@host.com)"
 msgid "Add IRC Server"
 msgstr "IRC-server toevoegen"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Items aan het ledenmenu toevoegen"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Een eigen pagina toevoegen"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "Voeg regels toe die bepalen welke activiteit je bijhoudt en wat er gebeu
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Server toevoegen"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Slash-commando's toevoegen"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "Botbouwer"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "Kanaalinstellingen"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "Kanaalstatistieken"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "Chats en netwerken"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Controleer de code en probeer het opnieuw"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Controleer je vrije schijfruimte en probeer het opnieuw. Obby kon deze wijziging in je plug-ins niet opslaan."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "Code geaccepteerd."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "Codefragmenten"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "Kleur en opmaak"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "Binnenkort"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "Beschrijving (optioneel)"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "Ontwerp je eigen kleuren en deel ze als thema's."
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc om te sluiten"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "Evenementenplanner"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "Algemeen ondersteuningskanaal"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "Krijg een melding als iemand de woorden zegt die je volgt."
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "Behoud het kanaal nadat iedereen is weggegaan. Alleen IRCops kunnen dit 
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "Trefwoordmeldingen"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Gebruiker verwijderen"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Namens jou verwijderen, bannen, waarschuwen en modi wijzigen"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "Live"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "Live vertalen"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "Hand laten zakken"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "Maak eenvoudige bots die op commando's reageren, zonder code."
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "Wachtwoorden komen niet overeen."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Plak code met syntaxiskleuring en regelnummers."
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "Voer een gebruikersnaam in"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "Even wachten..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Plug-in {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "Alles lezen"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "Lees elk bericht in je eigen taal."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Berichten in je kanalen lezen"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Privéberichten lezen die je ontvangt"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "Scan deze QR-code met je authenticator-app en bevestig met de 6-cijferig
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "Plan meetups en herinner het kanaal voor de start."
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "Kijkers bekijken"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "Zie wie het meest praat en wanneer je kanaal druk is."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Je netwerken, kanalen, leden en hun activiteit zien"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "Bericht verzenden"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "Bericht verzenden"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Namens jou berichten sturen en kanalen betreden en verlaten"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "Reacties tonen ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Toon in botmenu"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Eigen regels in je chats tonen"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "De gebruiker ontvangt een uitnodiging om deel te nemen aan {channelName}
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "Themastudio"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

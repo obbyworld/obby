@@ -20,6 +20,7 @@
     "commit-hook-install": "lefthook install",
     "test": "vitest run",
     "test:ui": "vitest --ui",
+    "test:plugin-sandbox": "node scripts/test-plugin-sandbox.mjs",
     "test:watch": "vitest",
     "ci": "npm run format && npm run fix:unsafe && npm run i18n:extract && npm run i18n:compile && npm run test && npm run build",
     "i18n:extract": "lingui extract --clean",

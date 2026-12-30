@@ -522,6 +522,14 @@ msgstr "Adaugă mască de invitație (ex. nick!*@*, *!*@host.com)"
 msgid "Add IRC Server"
 msgstr "Adaugă server IRC"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Să adauge elemente în meniul membrilor"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Să adauge o pagină proprie"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "Adăugați reguli care stabilesc ce activitate să urmăriți și ce să
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Adaugă server"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Să adauge comenzi slash"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "Constructor de boți"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "Setările canalului"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "Statistici canal"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "Conversații și rețele"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Verifică codul și încearcă din nou"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Verifică spațiul liber pe disc și încearcă din nou. Obby nu a putut salva această modificare a pluginurilor tale."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "Cod acceptat."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "Fragmente de cod"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "Culoare și formatare"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "În curând"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "Descriere (opțional)"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "Creează-ți propriile culori și distribuie-le ca teme."
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc pentru a închide"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "Planificator de evenimente"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "Canal general de suport"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "Primește notificări când cineva spune cuvintele urmărite."
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "Păstrează canalul după ce pleacă toată lumea. Doar IRCops pot seta 
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "Alerte pentru cuvinte cheie"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Dă afară utilizatorul"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Să dea afară, să baneze, să avertizeze și să schimbe moduri în numele tău"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "În direct"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "Traducere live"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "Coboară mâna"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "Creează boți simpli care răspund la comenzi, fără cod."
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "Parolele nu se potrivesc."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Lipește cod cu evidențiere de sintaxă și numere de linie."
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "Introduceți un nume de utilizator"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "Vă rugăm așteptați..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Plugin {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "Citește tot"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "Citește fiecare mesaj în limba ta."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Să citească mesajele din canalele tale"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Să citească mesajele private pe care le primești"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "Scanează acest cod QR cu aplicația de autentificare, apoi confirmă cu
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "Programează întâlniri și amintește-le canalului înainte de început."
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "Vezi spectatorii"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "Vezi cine vorbește cel mai mult și când canalul e activ."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Să vadă rețelele, canalele și membrii tăi și ce fac aceștia"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "Trimite mesajul"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "Trimite mesaj"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Să trimită mesaje, să intre și să iasă din canale în numele tău"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "Afișați comentariile ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Afișați în meniul botilor"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Să afișeze propriile rânduri în conversațiile tale"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "Utilizatorul va primi o invitație să se alăture {channelName}."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "Studio de teme"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

@@ -26,6 +26,7 @@ with `git diff --exit-code`, so a hook that rewrites a file fails the job:
 CI does not run these, so run them yourself when the change touches them:
 
 - `npm run build` (`tsc -b` and Vite). A type error passes every CI job above.
+- `npm run test:plugin-sandbox`, for anything under `src/lib/plugins/`. It needs a local Chrome.
 - swift-format, for the Swift plugin sources (macOS only, through the pre-commit hook).
 - A native app build (`npx tauri build`), for anything under `src-tauri/`.
 

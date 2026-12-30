@@ -522,6 +522,14 @@ msgstr "Додати маску запрошення (напр., nick!*@*, *!*@h
 msgid "Add IRC Server"
 msgstr "Додати IRC-сервер"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Додавати пункти в меню учасника"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Додавати власну сторінку"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "Додайте правила, які визначають, за яко�
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Додати сервер"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Додавати слеш-команди"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "Конструктор ботів"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "Налаштування каналу"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "Статистика каналу"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "Чати й мережі"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Перевірте код і спробуйте ще раз"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Перевірте вільне місце на диску й спробуйте ще раз. Obby не вдалося зберегти цю зміну у ваших плагінах."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "Код прийнято."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "Фрагменти коду"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "Колір і форматування"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "Незабаром"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "Опис (необов'язково)"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "Створюйте власні кольори та діліться ними як темами."
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc закрити"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "Планувальник подій"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "Загальний канал підтримки"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "Отримуйте сповіщення, коли хтось пише відстежувані слова."
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "Зберігайте канал, коли всі його покинут
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "Сповіщення за ключовими словами"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "Вигнати користувача"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Виганяти, блокувати, попереджати й змінювати режими від вашого імені"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "В ефірі"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "Живий переклад"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "Опустити руку"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "Створюйте прості боти, що відповідають на команди, без коду."
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "Паролі не збігаються."
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "Вставляйте код із підсвічуванням синтаксису та номерами рядків."
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "Будь ласка, введіть ім'я користувача"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "Будь ласка, зачекайте..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Плагін {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "Прочитати все"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "Читайте кожне повідомлення своєю мовою."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Читати повідомлення у ваших каналах"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Читати приватні повідомлення, які ви отримуєте"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "Скануйте цей QR-код застосунком-автенти�
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "Плануйте зустрічі й нагадуйте про них каналу заздалегідь."
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "Переглянути глядачів"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "Дивіться, хто пише найбільше і коли канал активний."
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "Бачити ваші мережі, канали, учасників та їхні дії"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "Надіслати повідомлення"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "Надіслати повідомлення"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Надсилати повідомлення, приєднуватися до каналів і залишати їх від вашого імені"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "Показати коментарі ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Показати в меню ботів"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Показувати власні рядки у ваших чатах"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "Користувач отримає запрошення приєдна�
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "Студія тем"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

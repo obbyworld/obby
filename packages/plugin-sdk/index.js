@@ -1,0 +1,27 @@
+export const definePlugin = (setup) => globalThis.obbyDefinePlugin(setup);
+
+export const LIMITS = Object.freeze({
+  label: 60,
+  text: 300,
+  menuItems: 20,
+  commands: 50,
+  sections: 10,
+  rows: 100,
+  pageRows: 300,
+  actions: 5,
+  fields: 10,
+  fieldValue: 40_000,
+  messageBytes: 400,
+  sendBurst: 10,
+  sendsPerSecond: 1,
+  lineBurst: 30,
+  linesPerSecond: 5,
+  surfaceBurst: 20,
+  surfacesPerSecond: 4,
+  callLength: 128 * 1024,
+  callBurst: 1_000,
+  callsPerSecond: 300,
+  storageKey: 100,
+  storageValue: 100_000,
+  storageTotal: 1_000_000,
+});

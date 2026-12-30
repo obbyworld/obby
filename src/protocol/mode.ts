@@ -60,7 +60,7 @@ interface ModeChange {
   arg?: string;
 }
 
-function parseModestring(
+export function parseModestring(
   modestring: string,
   modeargs: string[],
   chanmodes?: string,

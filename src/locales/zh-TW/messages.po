@@ -522,6 +522,14 @@ msgstr "新增邀請遮罩（例如 nick!*@*, *!*@host.com）"
 msgid "Add IRC Server"
 msgstr "添加 IRC 服务器"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "在成員選單中新增項目"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "新增自己的頁面"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "新增規則，設定要監控的活動，以及超過閾值時的處理
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "添加服务器"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "新增斜線命令"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "機器人建構器"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "頻道設定"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "頻道統計"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "聊天和網路"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "請檢查驗證碼後重試"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "請檢查磁碟可用空間後再試一次。Obby 無法儲存對外掛的這項變更。"
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "代碼已接受。"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "程式碼片段"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "颜色与格式"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "即將推出"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "描述（選填）"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "設計你自己的配色並作為主題分享。"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc 關閉"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "活動規劃"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "通用支持频道"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "有人說出你關注的詞時收到通知。"
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "所有人離開後保留頻道。只有 IRCop 可以設定。"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "關鍵字提醒"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "踢出用户"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "以您的身分踢出、封禁、警告使用者及變更模式"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "直播中"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "即時翻譯"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "放下手"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "無需程式碼，建立能回應指令的簡單機器人。"
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "兩次輸入的密碼不一致。"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "貼上帶有語法醒目提示和行號的程式碼。"
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "請輸入使用者名稱"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "请稍候..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "外掛 {name}：{0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "閱讀全部"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "用你自己的語言閱讀每則訊息。"
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "讀取您所在頻道的訊息"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "讀取您收到的私人訊息"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "用驗證器應用程式掃描此 QR 碼，然後輸入它顯示的 6 �
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "安排聚會並在開始前提醒頻道。"
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "查看觀眾"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "查看誰發言最多以及頻道何時最熱鬧。"
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "查看您的網路、頻道、成員及其動態"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "傳送訊息"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "傳送訊息"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "以您的身分傳送訊息、加入和離開頻道"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "顯示評論 ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "在機器人選單中顯示"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "在您的聊天中顯示它自己的訊息行"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "使用者將收到加入 {channelName} 的邀請。"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "主題工作室"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

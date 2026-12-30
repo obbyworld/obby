@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { revealHiddenChars, stripHiddenChars } from "../../src/lib/hiddenChars";
+import {
+  revealHiddenChars,
+  stripHiddenChars,
+  stripInvisibleChars,
+} from "../../src/lib/hiddenChars";
 
 const HIDDEN = [
   "\u0000",
@@ -22,6 +26,13 @@ describe("hiddenChars", () => {
       `a${encodeURIComponent(char)}b`,
     );
   });
+
+  it.each(["\u200b", "\u2060", "\u3164", "\u2028", "\u202e"])(
+    "strips the character %# that draws nothing",
+    (char) => {
+      expect(stripInvisibleChars(`a${char}b`)).toBe("ab");
+    },
+  );
 
   it("leaves ordinary text alone", () => {
     const text = "https://例え.jp/ünïcode?q=ä b#עברית";

@@ -522,6 +522,14 @@ msgstr "招待マスクを追加（例：nick!*@*、*!*@host.com）"
 msgid "Add IRC Server"
 msgstr "IRCサーバーを追加"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "メンバーメニューに項目を追加する"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "独自のページを追加する"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -550,6 +558,10 @@ msgstr "監視するアクティビティと、しきい値を超えた場合の
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "サーバーを追加"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "スラッシュコマンドを追加する"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -950,7 +962,7 @@ msgstr "BOT"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Bot Builder"
-msgstr "ボットビルダー"
+msgstr ""
 
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
@@ -1190,7 +1202,7 @@ msgstr "チャンネル設定"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Channel Stats"
-msgstr "チャンネル統計"
+msgstr ""
 
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
@@ -1231,6 +1243,10 @@ msgstr "チャットとネットワーク"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "コードを確認して、もう一度お試しください"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Obbyがプラグインへの変更を保存できませんでした。ディスクの空き容量を確認して、もう一度お試しください。"
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -1415,7 +1431,7 @@ msgstr "コードを確認しました。"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Code Snippets"
-msgstr "コードスニペット"
+msgstr ""
 
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1442,7 +1458,7 @@ msgstr "カラーと書式設定"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Coming soon"
-msgstr "近日公開"
+msgstr ""
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1915,7 +1931,7 @@ msgstr "説明 (任意)"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Design your own colors and share them as themes."
-msgstr "自分だけの配色を作ってテーマとして共有しましょう。"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
@@ -2409,7 +2425,7 @@ msgstr "esc で閉じる"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Event Planner"
-msgstr "イベントプランナー"
+msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2663,7 +2679,7 @@ msgstr "一般サポートチャンネル"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Get notified when someone says the words you follow."
-msgstr "フォロー中の言葉が発言されたら通知を受け取りましょう。"
+msgstr ""
 
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
@@ -3019,12 +3035,16 @@ msgstr "全員が退出した後もチャンネルを保持します。IRCop の
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Keyword Alerts"
-msgstr "キーワード通知"
+msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
 msgid "Kick User"
 msgstr "ユーザーをキック"
+
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "あなたとしてキック、BAN、警告、モード変更を行う"
 
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
@@ -3136,7 +3156,7 @@ msgstr "ライブ"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Live Translate"
-msgstr "ライブ翻訳"
+msgstr ""
 
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
@@ -3222,7 +3242,7 @@ msgstr "挙手を下げる"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Make simple bots that answer commands, with no code."
-msgstr "コード不要で、コマンドに応答する簡単なボットを作りましょう。"
+msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -4133,7 +4153,7 @@ msgstr "パスワードが一致しません。"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Paste code with syntax highlighting and line numbers."
-msgstr "構文ハイライトと行番号付きでコードを貼り付けましょう。"
+msgstr ""
 
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
@@ -4258,6 +4278,11 @@ msgstr "ユーザー名を入力してください"
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Please wait..."
 msgstr "しばらくお待ちください..."
+
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "プラグイン {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
@@ -4424,7 +4449,15 @@ msgstr "すべて読む"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
-msgstr "すべてのメッセージを自分の言語で読みましょう。"
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "参加中のチャンネルのメッセージを読み取る"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "受信したプライベートメッセージを読み取る"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4792,7 +4825,7 @@ msgstr "認証アプリでこの QR コードをスキャンし、表示され�
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Schedule meetups and remind the channel before they start."
-msgstr "集まりを予定し、開始前にチャンネルへリマインドしましょう。"
+msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4924,7 +4957,11 @@ msgstr "視聴者を見る"
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "See who talks most and when your channel is busy."
-msgstr "誰が一番発言しているか、いつチャンネルが活発かを確認しましょう。"
+msgstr ""
+
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "ネットワーク、チャンネル、メンバーとその動きを参照する"
 
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
@@ -4980,6 +5017,10 @@ msgstr "メッセージを送信"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "メッセージを送信"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "あなたとしてメッセージを送信し、チャンネルに参加・退出する"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5231,6 +5272,10 @@ msgstr "コメントを表示 ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "ボットメニューに表示"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "チャットに独自の行を表示する"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
@@ -5555,7 +5600,7 @@ msgstr "ユーザーは {channelName} への参加招待を受け取ります。
 
 #: src/components/ui/PluginsScreen.tsx
 msgid "Theme Studio"
-msgstr "テーマスタジオ"
+msgstr ""
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."

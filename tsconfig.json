@@ -19,6 +19,7 @@
   "include": [
     "src",
     "vite.config.ts",
-    "tests"
+    "tests",
+    "packages"
   ]
 }

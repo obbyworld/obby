@@ -521,6 +521,14 @@ msgstr "Add invitation mask (e.g., nick!*@*, *!*@host.com)"
 msgid "Add IRC Server"
 msgstr "Add IRC Server"
 
+#: src/lib/plugins/grants.ts
+msgid "Add items to the member menu"
+msgstr "Add items to the member menu"
+
+#: src/lib/plugins/grants.ts
+msgid "Add its own page"
+msgstr "Add its own page"
+
 #: src/components/ui/BouncerNetworkForm.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
 #: src/components/ui/BouncerNetworksPanel.tsx
@@ -549,6 +557,10 @@ msgstr "Add rules that set which activity to watch and what to do when a thresho
 #: src/components/layout/ServerList.tsx
 msgid "Add Server"
 msgstr "Add Server"
+
+#: src/lib/plugins/grants.ts
+msgid "Add slash commands"
+msgstr "Add slash commands"
 
 #: src/components/ui/SavedHistoryChoice.tsx
 msgid "Add this network again to get its saved chat history back."
@@ -1230,6 +1242,10 @@ msgstr "Chats and networks"
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "Check the code and try again"
+
+#: src/lib/plugins/manager.ts
+msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
+msgstr "Check your free disk space and try again. Obby could not save this change to your plugins."
 
 #: src/lib/mediaUpload.ts
 msgid "Choose a different file type. The file host does not accept {ext} files."
@@ -3025,6 +3041,10 @@ msgstr "Keyword Alerts"
 msgid "Kick User"
 msgstr "Kick User"
 
+#: src/lib/plugins/grants.ts
+msgid "Kick, ban, warn and change modes as you"
+msgstr "Kick, ban, warn and change modes as you"
+
 #: src/components/message/JsonLogMessage.tsx
 msgid "Kill"
 msgstr "Kill"
@@ -4258,6 +4278,11 @@ msgstr "Please enter a username"
 msgid "Please wait..."
 msgstr "Please wait..."
 
+#. placeholder {0}: stripIrcFormatting(content)
+#: src/lib/plugins/calls.ts
+msgid "Plugin {name}: {0}"
+msgstr "Plugin {name}: {0}"
+
 #: src/components/layout/ChannelList.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
@@ -4424,6 +4449,14 @@ msgstr "Read all"
 #: src/components/ui/PluginsScreen.tsx
 msgid "Read every message in your own language."
 msgstr "Read every message in your own language."
+
+#: src/lib/plugins/grants.ts
+msgid "Read messages in your channels"
+msgstr "Read messages in your channels"
+
+#: src/lib/plugins/grants.ts
+msgid "Read private messages you receive"
+msgstr "Read private messages you receive"
 
 #: src/components/layout/ProfilePane.tsx
 msgid "Real name"
@@ -4925,6 +4958,10 @@ msgstr "See viewers"
 msgid "See who talks most and when your channel is busy."
 msgstr "See who talks most and when your channel is busy."
 
+#: src/lib/plugins/grants.ts
+msgid "See your networks, channels, members and what they do"
+msgstr "See your networks, channels, members and what they do"
+
 #: src/components/message/MediaPreview.tsx
 #: src/components/ui/MediaViewerModal.tsx
 msgid "Seek"
@@ -4979,6 +5016,10 @@ msgstr "Send message"
 #: src/components/ui/UserContextMenu.tsx
 msgid "Send Message"
 msgstr "Send Message"
+
+#: src/lib/plugins/grants.ts
+msgid "Send messages, join and leave channels as you"
+msgstr "Send messages, join and leave channels as you"
 
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Send OPER with the name and password above now."
@@ -5230,6 +5271,10 @@ msgstr "Show comments ({commentCount})"
 #: src/components/layout/ProfilePane.tsx
 msgid "Show in bots menu"
 msgstr "Show in bots menu"
+
+#: src/lib/plugins/grants.ts
+msgid "Show its own lines in your chats"
+msgstr "Show its own lines in your chats"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Show Joins/Parts"
