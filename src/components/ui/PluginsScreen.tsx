@@ -22,14 +22,19 @@ import { PluginPage } from "./plugins/PluginPage";
 import { PluginIcon, PluginOrigin } from "./plugins/PluginSummary";
 import { TextInput } from "./TextInput";
 
+// The ::after of the main button covers its card, so a click anywhere on the card reaches it.
+const COVERS_CARD =
+  "after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-discord-primary";
+
 const CardButton: React.FC<{
   onClick: () => void;
+  coversCard?: boolean;
   children: React.ReactNode;
-}> = ({ onClick, children }) => (
+}> = ({ onClick, coversCard, children }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`chip-action ${useIsTouchInput() ? "min-h-11" : ""}`}
+    className={`chip-action ${useIsTouchInput() ? "min-h-11" : ""} ${coversCard ? COVERS_CARD : ""}`}
   >
     {children}
   </button>
@@ -42,9 +47,8 @@ const PluginCard: React.FC<{
   children?: React.ReactNode;
 }> = ({ plugin, status, onOpen, children }) => {
   const { name, description } = plugin.manifest;
-  const isTouch = useIsTouchInput();
   return (
-    <li className="flex flex-col gap-2 bg-discord-dark-100 rounded-xl p-3.5 ring-1 ring-white/[0.04]">
+    <li className="relative flex flex-col gap-2 bg-discord-dark-100 rounded-xl p-3.5 ring-1 ring-white/[0.04] transition-colors hover:bg-discord-dark-300 hover:ring-white/[0.08]">
       <span className="flex items-start gap-3">
         <PluginIcon plugin={plugin} />
         <span className="min-w-0 flex-1 flex flex-col gap-0.5">
@@ -52,7 +56,7 @@ const PluginCard: React.FC<{
             <button
               type="button"
               onClick={onOpen}
-              className={`truncate text-left text-[15px] font-semibold hover:underline ${isTouch ? "min-h-11" : ""}`}
+              className={`truncate text-left text-[15px] font-semibold ${COVERS_CARD}`}
             >
               {name}
             </button>
@@ -303,7 +307,7 @@ const PluginsScreen: React.FC = () => {
                   onOpen={() => setOpenKey(plugin.key)}
                 >
                   {update && (
-                    <>
+                    <span className="relative flex items-center gap-2">
                       <PluginLink
                         href={compareUrl(
                           update.source,
@@ -316,7 +320,7 @@ const PluginsScreen: React.FC = () => {
                       <CardButton onClick={() => setOffered(update)}>
                         <Trans>Update to {update.manifest.version}</Trans>
                       </CardButton>
-                    </>
+                    </span>
                   )}
                 </PluginCard>
               );
@@ -327,7 +331,7 @@ const PluginsScreen: React.FC = () => {
           <CardGrid title={<Trans>Available</Trans>}>
             {shownCatalog.map((plugin) => (
               <PluginCard key={plugin.key} plugin={plugin}>
-                <CardButton onClick={() => setOffered(plugin)}>
+                <CardButton coversCard onClick={() => setOffered(plugin)}>
                   <Trans>Install</Trans>
                 </CardButton>
               </PluginCard>
