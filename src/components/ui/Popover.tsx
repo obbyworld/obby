@@ -44,7 +44,9 @@ const rectOf = (anchor: PopoverAnchor): DOMRect =>
 
 export const VIEWPORT_MARGIN = 8;
 const ANCHOR_GAP = 6;
+const MENU_PADDING = 6;
 const MIN_PANEL_HEIGHT = 160;
+const MIN_SIDE_HEIGHT = 320;
 const AUTO_MIN_WIDTH = 180;
 const AUTO_MAX_WIDTH = 280;
 // Top layer, level with modals; the sheet scrim sits just under its panel.
@@ -66,17 +68,15 @@ export function placePanel(
     const left = clampX(
       fitsRight ? rect.right + ANCHOR_GAP : rect.left - ANCHOR_GAP - width,
     );
-    const maxHeight = vh - 2 * VIEWPORT_MARGIN;
-    // We pull the panel up by the menu padding so its first item lines up with the trigger.
-    const top = Math.max(
-      VIEWPORT_MARGIN,
-      Math.min(rect.top - 6, vh - VIEWPORT_MARGIN - MIN_PANEL_HEIGHT),
-    );
-    return {
-      left,
-      maxHeight: maxHeight - (top - VIEWPORT_MARGIN),
-      verticalStyle: { top },
-    };
+    // We extend the panel by the menu padding so the item at its edge lines up with the trigger.
+    const top = Math.max(VIEWPORT_MARGIN, rect.top - MENU_PADDING);
+    const bottom = Math.max(VIEWPORT_MARGIN, vh - rect.bottom - MENU_PADDING);
+    const belowSpace = vh - top - VIEWPORT_MARGIN;
+    const aboveSpace = vh - bottom - VIEWPORT_MARGIN;
+    const growsUp = belowSpace < MIN_SIDE_HEIGHT && aboveSpace > belowSpace;
+    return growsUp
+      ? { left, maxHeight: aboveSpace, verticalStyle: { bottom } }
+      : { left, maxHeight: belowSpace, verticalStyle: { top } };
   }
 
   // We grow the panel away from the nearer screen edge so it starts at the trigger.
