@@ -21,10 +21,17 @@ import {
 } from "../lib/messageFormatter";
 import { splitLongMessage } from "../lib/messageProtocol";
 import { showOwnPrivateMessage } from "../lib/ownPrivateMessage";
+import { tryPluginCommand } from "../lib/plugins/commands";
 import { PRIVILEGED_COMMANDS } from "../lib/privilegedCommands";
 import useStore, { serverSupportsMultiline } from "../store";
 import { routeOutgoingPM } from "../store/handlers/e2eeOutbound";
 import type { BotCommand, Channel, Message, PrivateChat, User } from "../types";
+
+const isServerCommand = (serverId: string, name: string): boolean =>
+  !!useStore
+    .getState()
+    .servers.find((s) => s.id === serverId)
+    ?.cmdsAvailable?.includes(name.toLowerCase());
 
 /**
  * Try to dispatch a slash command as a +draft/bot-cmd TAGMSG.
@@ -64,7 +71,7 @@ function tryDispatchBotCommand(
 
   const server = useStore.getState().servers.find((s) => s.id === serverId);
   if (!server?.botCommands) return false;
-  if (!target && server.cmdsAvailable?.includes(lowerCmd)) return false;
+  if (!target && isServerCommand(serverId, lowerCmd)) return false;
   const bots = server.botCommands;
 
   const isKnownBotNick = (nick: string): boolean => {
@@ -413,6 +420,15 @@ export function useMessageSending({
         }
       } else if (commandName === "back") {
         clearAway(selectedServerId);
+      } else if (
+        !isServerCommand(selectedServerId, commandName) &&
+        tryPluginCommand(commandName, {
+          serverId: selectedServerId,
+          target: selectedChannel?.name ?? selectedPrivateChat?.username,
+          text: args.join(" "),
+        })
+      ) {
+        return;
       } else if (
         tryDispatchBotCommand(
           selectedServerId,

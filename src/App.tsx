@@ -28,6 +28,7 @@ import { isChannelTarget } from "./lib/ircUtils";
 import { handleNotificationTaps } from "./lib/notifications";
 import { openNotificationTarget } from "./lib/openNotificationTarget";
 import { isTauri } from "./lib/platformUtils";
+import { arePluginsSupported, startPlugins } from "./lib/plugins/manager";
 import useStore, { type AppState, loadSavedServers } from "./store";
 import { offerNotificationsOnce } from "./store/handlers/chatNotifications";
 import { isAppInFront } from "./store/helpers";
@@ -211,6 +212,7 @@ const App: React.FC = () => {
     hasInitialized.current = true;
     void handleNotificationTaps(openNotificationTarget);
     offerNotificationsOnce(useStore);
+    if (arePluginsSupported()) void startPlugins();
     initializeEnvSettings(toggleAddServerModal, joinChannel);
     connectToSavedServers();
 

@@ -456,6 +456,7 @@ msgstr "アクティビティ"
 
 #: src/components/pages/TwoFactorPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/settings/CustomMentionsField.tsx
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Add"
@@ -509,6 +510,11 @@ msgstr "例外を追加"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add exception mask (e.g., nick!*@*, *!*@host.com)"
 msgstr "例外マスクを追加（例：nick!*@*、*!*@host.com）"
+
+#: src/components/ui/PluginsScreen.tsx
+#: src/components/ui/PluginsScreen.tsx
+msgid "Add from a GitHub address"
+msgstr "GitHubのアドレスから追加"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Add invitation"
@@ -711,6 +717,22 @@ msgstr "このメッセージを削除してもよいですか？この操作は
 msgid "Ask a channel operator to change this list."
 msgstr "このリストを変更するにはチャンネルオペレーターに依頼してください。"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author for a smaller plugin, this one is over 2 MB"
+msgstr "このプラグインは2 MBを超えています。作者に小さくするよう依頼してください"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix \"{detail}\" in obby-plugin.json"
+msgstr "obby-plugin.jsonの「{detail}」を修正するよう作者に依頼してください"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix {detail}, it is not valid JSON"
+msgstr "{detail}は有効なJSONではありません。作者に修正を依頼してください"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Ask the author to fix the plugin list in obby-plugins.json"
+msgstr "obby-plugins.jsonのプラグイン一覧を修正するよう作者に依頼してください"
+
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "Ask the server admin to advertise a backend URL (draft/authtoken or obby.world/FILEHOST) to manage packs."
 msgstr "パックを管理するには、サーバー管理者にバックエンド URL（draft/authtoken または obby.world/FILEHOST）を公開してもらってください。"
@@ -795,6 +817,10 @@ msgstr "接続時に自動的にOperatorとして認証する"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Automatically switch to single line for short messages"
 msgstr "短いメッセージの場合は自動的に1行入力に切り替える"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Available"
+msgstr "入手可能"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 #: src/lib/settings/definitions/allSettings.ts
@@ -960,10 +986,6 @@ msgstr "ボット"
 msgid "BOT"
 msgstr "BOT"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Bot Builder"
-msgstr ""
-
 #: src/components/ui/UserContextMenu.tsx
 msgid "Bot Commands"
 msgstr "Bot コマンド"
@@ -1002,8 +1024,8 @@ msgstr "ブラウザーが WebAuthn を提供していません"
 msgid "Browsers only reveal your speakers once you have allowed access to a microphone or camera. Nothing is recorded."
 msgstr "ブラウザは、マイクまたはカメラへのアクセスを許可するまでスピーカーを表示しません。何も録音されません。"
 
-#. placeholder {0}: plugin.author
-#: src/components/ui/PluginsScreen.tsx
+#. placeholder {0}: plugin.manifest.author
+#: src/components/ui/plugins/PluginSummary.tsx
 msgid "by {0}"
 msgstr "作者: {0}"
 
@@ -1041,6 +1063,7 @@ msgstr "最後の 2FA 認証情報は削除できません"
 #: src/components/ui/InviteUserModal.tsx
 #: src/components/ui/LocationShareModal.tsx
 #: src/components/ui/ModerationModal.tsx
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/RegionSelectOverlay.tsx
 #: src/components/ui/RemoveServerConfirmModal.tsx
 #: src/components/ui/settings/HistoryUsageField.tsx
@@ -1200,10 +1223,6 @@ msgstr "チャンネルのプロパティ"
 msgid "Channel settings"
 msgstr "チャンネル設定"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Channel Stats"
-msgstr ""
-
 #: src/lib/clientCommands.ts
 msgid "Channel to join (#name)"
 msgstr "参加するチャンネル (#name)"
@@ -1240,9 +1259,21 @@ msgstr "チャット"
 msgid "Chats and networks"
 msgstr "チャットとネットワーク"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check the address, that repo has no Obby plugin"
+msgstr "このリポジトリにはObbyプラグインがありません。アドレスを確認してください"
+
 #: src/components/pages/RegisterAccountSection.tsx
 msgid "Check the code and try again"
 msgstr "コードを確認して、もう一度お試しください"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your connection and try again, GitHub did not answer"
+msgstr "GitHubから応答がありませんでした。接続を確認して、もう一度お試しください"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Check your free disk space and try again, Obby could not save this plugin"
+msgstr "Obbyがこのプラグインを保存できませんでした。ディスクの空き容量を確認して、もう一度お試しください"
 
 #: src/lib/plugins/manager.ts
 msgid "Check your free disk space and try again. Obby could not save this change to your plugins."
@@ -1429,10 +1460,6 @@ msgstr "コード"
 msgid "Code accepted."
 msgstr "コードを確認しました。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Code Snippets"
-msgstr ""
-
 #: src/components/ui/UploadProgressBar.tsx
 #: src/components/voice/ParticipantTile.tsx
 #: src/components/voice/ParticipantTile.tsx
@@ -1456,9 +1483,9 @@ msgstr "カラー"
 msgid "Color & Formatting"
 msgstr "カラーと書式設定"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Coming soon"
-msgstr ""
+#: src/components/chat/completionProviders.tsx
+msgid "Command from a plugin"
+msgstr "プラグインのコマンド"
 
 #: src/components/chat/completionProviders.tsx
 msgid "Command provided by the IRC server"
@@ -1929,10 +1956,6 @@ msgstr "説明（任意、例：「Q3ベータテスター」）"
 msgid "Description (optional)"
 msgstr "説明 (任意)"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Design your own colors and share them as themes."
-msgstr ""
-
 #: src/components/ui/RecordingPanel.tsx
 #: src/components/ui/settings/CallCameraField.tsx
 msgid "Device names are hidden until you allow camera access."
@@ -2295,6 +2318,10 @@ msgstr "チャンネル限定パックにはチャンネル名を入力してく
 msgid "Enter a channel to send users to when they cannot join this one. Leave empty to disable."
 msgstr "このチャンネルに参加できないユーザーの転送先チャンネルを入力してください。無効にするには空のままにします。"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Enter a GitHub address, such as github.com/name/repo"
+msgstr "GitHubのアドレスを入力してください（例: github.com/name/repo）"
+
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Enter a name with any spaces, emoji, or symbols. IRC commands still use the real name ({channelName})."
 msgstr "スペース、絵文字、記号を含む名前を入力してください。IRC コマンドでは実際の名前（{channelName}）が使われます。"
@@ -2419,13 +2446,13 @@ msgstr "招待するユーザー名を入力"
 msgid "Enter your account name. We'll email a 6-digit recovery code to the verified address on file."
 msgstr "アカウント名を入力してください。登録済みの確認済みアドレスに 6 桁の復旧コードをメールで送信します。"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Errors"
+msgstr "エラー"
+
 #: src/components/ui/QuickActions.tsx
 msgid "esc to close"
 msgstr "esc で閉じる"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Event Planner"
-msgstr ""
 
 #: src/components/pages/SettingsPage.tsx
 msgid "Events"
@@ -2677,10 +2704,6 @@ msgstr "一般"
 msgid "General Support Channel"
 msgstr "一般サポートチャンネル"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Get notified when someone says the words you follow."
-msgstr ""
-
 #: src/components/message/MediaPreview.tsx
 msgid "GIF"
 msgstr "GIF"
@@ -2858,9 +2881,15 @@ msgstr "入力"
 msgid "Insert emoji"
 msgstr "絵文字を挿入"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Install"
 msgstr "インストール"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Install {0}?"
+msgstr "{0}をインストールしますか？"
 
 #: src/components/ui/settings/PushMethodField.tsx
 msgid "Install a UnifiedPush app first"
@@ -2869,6 +2898,10 @@ msgstr "先にUnifiedPushアプリをインストールしてください"
 #: src/components/ui/UpdateModal.tsx
 msgid "Install and restart"
 msgstr "インストールして再起動"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Installed"
+msgstr "インストール済み"
 
 #: src/lib/settings/registry.ts
 msgid "Invalid format"
@@ -2953,6 +2986,22 @@ msgstr "IRCサーバー："
 msgid "is now known as **{newNick}**"
 msgstr "は現在 **{newNick}** として知られています"
 
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It can"
+msgstr "できること"
+
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "It can read messages and send them on to other people."
+msgstr "メッセージを読み取り、他の人に送信できます。"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "It now also wants to"
+msgstr "新たに次の権限を求めています"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Its script never starts the plugin"
+msgstr "スクリプトがプラグインを起動していません"
+
 #: src/components/message/JsonLogMessage.tsx
 #: src/components/pages/ChannelBrowser.tsx
 #: src/components/ui/ChannelKeyModal.tsx
@@ -3032,10 +3081,6 @@ msgstr "通知を受け取るには Obby を開いたままにしてください
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Keep the channel after everyone leaves. Only IRCops can set this."
 msgstr "全員が退出した後もチャンネルを保持します。IRCop のみ設定できます。"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Keyword Alerts"
-msgstr ""
 
 #: src/components/ui/ModerationModal.tsx
 #: src/components/ui/UserContextMenu.tsx
@@ -3154,10 +3199,6 @@ msgstr "{0} でリンク"
 msgid "Live"
 msgstr "ライブ"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Live Translate"
-msgstr ""
-
 #: src/components/layout/SearchPane.tsx
 msgid "Load more results"
 msgstr "さらに結果を読み込む"
@@ -3239,10 +3280,6 @@ msgstr "リンクセキュリティが低い（レベル {securityLevel}）"
 #: src/components/voice/VoiceDock.tsx
 msgid "Lower hand"
 msgstr "挙手を下げる"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Make simple bots that answer commands, with no code."
-msgstr ""
 
 #: src/components/ui/LinkSecurityWarningModal.tsx
 msgid "Man-in-the-middle attacks on server links are possible"
@@ -3855,6 +3892,11 @@ msgstr "アップストリームネットワークはまだありません。"
 msgid "No viewers yet."
 msgstr "まだ視聴者がいません。"
 
+#. placeholder {0}: source.repo
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Nobody reviewed this plugin. Install it only if you trust {0}."
+msgstr "このプラグインは誰にもレビューされていません。{0}を信頼できる場合のみインストールしてください。"
+
 #: src/components/layout/VoiceChannelView.tsx
 msgid "Nobody's here. Ask someone to /join {channelName}."
 msgstr "誰もいません。/join {channelName} で誰かを誘いましょう。"
@@ -3924,7 +3966,24 @@ msgstr "Obby"
 msgid "Obby - Bringing IRC to the future"
 msgstr "Obby — IRCを未来へ"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby could not open the data it saved"
+msgstr "Obbyが保存したデータを開けませんでした"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it did not answer"
+msgstr "応答がないため、Obbyが停止しました"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it made too many calls"
+msgstr "呼び出しが多すぎるため、Obbyが停止しました"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Obby stopped it because it sent an invalid message"
+msgstr "無効なメッセージが送信されたため、Obbyが停止しました"
+
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/PluginsScreen.tsx
 msgid "Off"
 msgstr "オフ"
 
@@ -3946,6 +4005,10 @@ msgstr "OK"
 #: src/lib/settings/definitions/allSettings.ts
 msgid "on"
 msgstr "オン"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "One per line"
+msgstr "1行に1つ"
 
 #: src/components/layout/ChatHeader.tsx
 #: src/components/layout/MemberList.tsx
@@ -4151,10 +4214,6 @@ msgstr "パスワードを更新しました。ログインできます。"
 msgid "Passwords don't match."
 msgstr "パスワードが一致しません。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Paste code with syntax highlighting and line numbers."
-msgstr ""
-
 #: src/components/ui/settings/IgnoreListField.tsx
 msgid "Pattern already exists"
 msgstr "パターンはすでに存在します"
@@ -4198,6 +4257,10 @@ msgstr "永続的"
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Permanent channel (+P)"
 msgstr "永続チャンネル (+P)"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Permissions"
+msgstr "権限"
 
 #: src/components/ui/CameraCaptureModal.tsx
 #: src/components/ui/CameraCaptureModal.tsx
@@ -4285,6 +4348,7 @@ msgid "Plugin {name}: {0}"
 msgstr "プラグイン {name}: {0}"
 
 #: src/components/layout/ChannelList.tsx
+#: src/components/ui/PluginsScreen.tsx
 #: src/components/ui/PluginsScreen.tsx
 msgid "Plugins"
 msgstr "プラグイン"
@@ -4447,10 +4511,6 @@ msgstr "このメッセージにリアクションしました"
 msgid "Read all"
 msgstr "すべて読む"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Read every message in your own language."
-msgstr ""
-
 #: src/lib/plugins/grants.ts
 msgid "Read messages in your channels"
 msgstr "参加中のチャンネルのメッセージを読み取る"
@@ -4608,6 +4668,8 @@ msgstr "リリースノート"
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/EmojiPacksPage.tsx
 #: src/components/pages/TwoFactorPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 msgid "Remove"
 msgstr "削除"
 
@@ -4615,6 +4677,11 @@ msgstr "削除"
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Remove \"{0}\"? You will no longer be able to use it as a second factor."
 msgstr "\"{0}\" を削除しますか? 第 2 要素として使用できなくなります。"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Remove {0}?"
+msgstr "{0}を削除しますか？"
 
 #: src/components/ui/ModerationModal.tsx
 msgid "Remove {username} from the channel"
@@ -4751,6 +4818,10 @@ msgstr "ルール"
 msgid "Run {name}?"
 msgstr "{name} を実行しますか?"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Run them in this tab"
+msgstr "このタブで実行する"
+
 #: src/components/ui/WorkflowStatusBadge.tsx
 #: src/components/ui/WorkflowStepRow.tsx
 msgid "running"
@@ -4822,10 +4893,6 @@ msgstr "保存中..."
 #: src/components/pages/TwoFactorPage.tsx
 msgid "Scan this QR code with your authenticator app, then confirm with the 6-digit code it shows."
 msgstr "認証アプリでこの QR コードをスキャンし、表示される 6 桁のコードで確認してください。"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "Schedule meetups and remind the channel before they start."
-msgstr ""
 
 #: src/components/ui/BotToolsCard.tsx
 msgid "Scroll chat to this response"
@@ -4940,6 +5007,14 @@ msgstr "セキュリティグループ"
 msgid "Security Warning"
 msgstr "セキュリティ警告"
 
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "See all plugins"
+msgstr "すべてのプラグインを見る"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "See changes"
+msgstr "変更内容を見る"
+
 #: src/components/layout/ChannelContextMenu.tsx
 #: src/components/layout/ChatHeader.tsx
 msgid "See channel info"
@@ -4954,10 +5029,6 @@ msgstr "プロフィールを見る"
 #: src/components/layout/VoiceChannelView.tsx
 msgid "See viewers"
 msgstr "視聴者を見る"
-
-#: src/components/ui/PluginsScreen.tsx
-msgid "See who talks most and when your channel is busy."
-msgstr ""
 
 #: src/lib/plugins/grants.ts
 msgid "See your networks, channels, members and what they do"
@@ -5053,6 +5124,10 @@ msgstr "送信中"
 #: src/components/ui/PasswordRecoveryModal.tsx
 msgid "Sending…"
 msgstr "送信中…"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Sent as you"
+msgstr "あなたとして送信したメッセージ"
 
 #: src/components/ui/UploadProgressBar.tsx
 msgid "Sent unencrypted because OTR encrypts text only"
@@ -5215,6 +5290,7 @@ msgstr "設定中…"
 
 #: src/components/pages/pageSections.tsx
 #: src/components/pages/SettingsPage.tsx
+#: src/components/ui/plugins/PluginPage.tsx
 #: src/components/ui/QuickActions/gotoResults.ts
 #: src/components/ui/QuickActions/pageTargets.ts
 #: src/components/ui/QuickActions/resultMeta.tsx
@@ -5473,6 +5549,10 @@ msgstr "配信を停止"
 msgid "Stop video"
 msgstr "ビデオを停止"
 
+#: src/components/ui/PluginsScreen.tsx
+msgid "Stopped"
+msgstr "停止中"
+
 #: src/components/pages/ServerSettingsPage.tsx
 msgid "Stored passwords"
 msgstr "保存されたパスワード"
@@ -5598,9 +5678,9 @@ msgstr "サーバーが参加を拒否しました。チャンネルモードを
 msgid "The user will receive an invitation to join {channelName}."
 msgstr "ユーザーは {channelName} への参加招待を受け取ります。"
 
-#: src/components/ui/PluginsScreen.tsx
-msgid "Theme Studio"
-msgstr ""
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This also deletes everything the plugin saved."
+msgstr "プラグインが保存したデータもすべて削除されます。"
 
 #: src/components/ui/RecordingPanel.tsx
 msgid "This browser cannot record audio."
@@ -5679,6 +5759,10 @@ msgstr "このネットワーク"
 #: src/components/pages/EmojiPacksPage.tsx
 msgid "This pack has no emoji yet. Add one above."
 msgstr "このパックにはまだ絵文字がありません。上から追加してください。"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "This plugin stopped. Turn it off and on to restart it."
+msgstr "このプラグインは停止しました。再起動するには、一度オフにしてからオンにしてください。"
 
 #: src/components/ui/BouncerNetworkDisconnectConfirmModal.tsx
 msgid "This removes the network from your soju bouncer. To use it again, you'll need to add it back."
@@ -5797,6 +5881,10 @@ msgstr "信頼できるソース"
 msgid "Try again"
 msgstr "再試行"
 
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Try again in an hour, GitHub is limiting requests"
+msgstr "GitHubがリクエストを制限しています。1時間後にもう一度お試しください"
+
 #: src/lib/mediaUpload.ts
 msgid "Try the upload again."
 msgstr "もう一度アップロードしてください。"
@@ -5816,6 +5904,11 @@ msgstr "ライトをオンにする"
 #: src/components/pages/SettingsPage.tsx
 msgid "Turn off media previews."
 msgstr "メディアのプレビューをオフにします。"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Turn on {0}"
+msgstr "{0}をオンにする"
 
 #: src/components/ui/settings/HistoryUsageField.tsx
 msgid "Turn on Keep chat history to start saving"
@@ -5894,9 +5987,22 @@ msgstr "プライベートチャットのピン留めを解除"
 msgid "Unpin this private message conversation"
 msgstr "このプライベートメッセージの会話のピン留めを解除する"
 
+#: src/components/ui/plugins/PluginSummary.tsx
+msgid "unreviewed"
+msgstr "未レビュー"
+
 #: src/components/layout/BotPane.tsx
 msgid "Unsuspend"
 msgstr "停止を解除"
+
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update"
+msgstr "更新"
+
+#. placeholder {0}: manifest.name
+#: src/components/ui/plugins/PluginInstallSheet.tsx
+msgid "Update {0}?"
+msgstr "{0}を更新しますか？"
 
 #: src/components/ui/UpdateModal.tsx
 msgid "Update available"
@@ -5905,6 +6011,15 @@ msgstr "アップデートが利用可能"
 #: src/components/ui/UpdateModal.tsx
 msgid "Update failed. Please try again."
 msgstr "アップデートに失敗しました。もう一度お試しください。"
+
+#: src/components/ui/plugins/describePluginError.ts
+msgid "Update Obby to use this plugin"
+msgstr "このプラグインを使うにはObbyを更新してください"
+
+#. placeholder {0}: update.manifest.version
+#: src/components/ui/PluginsScreen.tsx
+msgid "Update to {0}"
+msgstr "{0}に更新"
 
 #: src/components/pages/ChannelSettingsPage.tsx
 msgid "Upload an image or enter a URL. Use {sizeToken} in the URL for dynamic sizing."
@@ -5954,6 +6069,10 @@ msgstr "安全な WebSocket ポートを使用してください。"
 #: src/components/pages/SettingsPage.tsx
 msgid "Use a server with IRCv3 METADATA to set your avatar, display name, and status."
 msgstr "アバター、表示名、ステータスを設定するには、IRCv3 METADATA に対応したサーバーを使用してください。"
+
+#: src/components/ui/plugins/PluginPage.tsx
+msgid "Use at most {listItems} lines of {listItem} characters to save this"
+msgstr "保存するには、{listItem}文字以内の行を{listItems}行以内にしてください"
 
 #: src/components/pages/RegisterAccountSection.tsx
 #: src/components/pages/ServerSettingsPage.tsx
@@ -6391,6 +6510,10 @@ msgstr "{nick} とのメッセージは暗号化されています。これら�
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your personal website"
 msgstr "個人ウェブサイト"
+
+#: src/components/ui/PluginsScreen.tsx
+msgid "Your plugins run in another Obby tab."
+msgstr "プラグインは別のObbyタブで実行されています。"
 
 #: src/lib/settings/definitions/allSettings.ts
 msgid "Your preferred color code"

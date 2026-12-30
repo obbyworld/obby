@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 import { FaHashtag, FaPlus, FaUsers } from "react-icons/fa";
 import { isTauri } from "../../lib/platformUtils";
+import { tileColor } from "../../lib/tileColor";
 import useStore from "../../store";
 import { TextInput } from "./TextInput";
 
@@ -236,13 +237,5 @@ const DiscoverGrid = () => {
     </div>
   );
 };
-
-// A stable, muted hue per network name, so every card gets its own color
-// without loading a remote icon.
-function tileColor(name: string): string {
-  let hash = 0;
-  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) | 0;
-  return `hsl(${Math.abs(hash) % 360} 42% 38%)`;
-}
 
 export default DiscoverGrid;

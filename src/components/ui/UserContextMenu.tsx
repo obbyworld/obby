@@ -14,6 +14,7 @@ import {
   FaUser,
   FaUserTimes,
 } from "react-icons/fa";
+import { usePluginMemberMenu } from "../../hooks/usePluginMemberMenu";
 import { canModerate } from "../../lib/channelStatus";
 import { createIgnorePattern, isUserIgnored } from "../../lib/ignoreUtils";
 import useStore from "../../store";
@@ -56,6 +57,9 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = ({
     state.servers.find((s) => s.id === serverId),
   );
   const botCommands = server?.botCommands?.[username.toLowerCase()] ?? null;
+  const selectedChannelId = useStore(
+    (state) => state.ui.perServerSelections[serverId]?.selectedChannelId,
+  );
   const openBot = useStore((state) => state.openBot);
   const ignoreList = useStore((state) => state.globalSettings.ignoreList);
   const addToIgnoreList = useStore((state) => state.addToIgnoreList);
@@ -99,7 +103,7 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = ({
     onClick: () => onPickBotCommand?.(username, command),
   }));
 
-  const menuItems: MenuItem[] = [
+  const builtInItems: MenuItem[] = [
     {
       id: "message",
       label: t`Send Message`,
@@ -176,6 +180,15 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = ({
       ],
     },
   ];
+
+  const openChannel = server?.channels.find(
+    (c) => c.id === selectedChannelId,
+  )?.name;
+  const menuItems = usePluginMemberMenu(builtInItems, {
+    serverId,
+    channel: openChannel,
+    nick: username,
+  });
 
   const header = (
     <>
