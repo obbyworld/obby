@@ -51,7 +51,7 @@ jobs:
         # every comment on the PR through the GraphQL API, which fails on the
         # long-lived ones, and the URL is in the job summary either way.
         continue-on-error: true
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: cloudflare-preview
           message: |
