@@ -150,7 +150,7 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf pkg-config zsync
 
       - name: setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           cache: "npm"
@@ -176,7 +176,7 @@ jobs:
         env:
           VERSION: ${{ needs.collect-version.outputs.current_version }}
 
-      - uses: tauri-apps/tauri-action@v1.0.0
+      - uses: tauri-apps/tauri-action@v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -219,7 +219,7 @@ jobs:
 
       - name: Upload zsync files
         if: matrix.platform == 'ubuntu-22.04'
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ needs.collect-version.outputs.tag_name }}
           files: |
@@ -240,7 +240,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends --no-install-suggests curl libwebkit2gtk-4.1-dev build-essential libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2 file pkg-config xdg-utils zsync
 
       - name: setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           cache: "npm"
@@ -287,7 +287,7 @@ jobs:
           fi
 
       - name: Publish
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.1.1
         with:
           draft: ${{ needs.collect-version.outputs.draft == 'true' }}
           prerelease: ${{ needs.collect-version.outputs.prerelease == 'true' }}
@@ -327,7 +327,7 @@ jobs:
         run: sdkmanager "ndk;27.0.11902837"
 
       - name: setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           cache: "npm"
@@ -394,7 +394,7 @@ jobs:
           retention-days: 1
 
       - name: Publish
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.1.1
         with:
           draft: ${{ needs.collect-version.outputs.draft == 'true' }}
           prerelease: ${{ needs.collect-version.outputs.prerelease == 'true' }}
@@ -421,7 +421,7 @@ jobs:
 
       - name: Authenticate to Google Cloud
         id: auth
-        uses: google-github-actions/auth@v3.0.0
+        uses: google-github-actions/auth@v3.1.0
         with:
           workload_identity_provider: ${{ secrets.GOOGLE_WIF_PROVIDER }}
           service_account: ${{ secrets.GOOGLE_WIF_SERVICE_ACCOUNT }}
@@ -444,7 +444,7 @@ jobs:
         run: sdkmanager "ndk;27.0.11902837"
 
       - name: Setup Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           cache: "npm"
@@ -547,7 +547,7 @@ jobs:
 
       - name: Authenticate to Google Cloud
         id: auth
-        uses: google-github-actions/auth@v3.0.0
+        uses: google-github-actions/auth@v3.1.0
         with:
           workload_identity_provider: ${{ secrets.GOOGLE_WIF_PROVIDER }}
           service_account: ${{ secrets.GOOGLE_WIF_SERVICE_ACCOUNT }}
@@ -587,7 +587,7 @@ jobs:
         run: sudo xcode-select -s /Applications/Xcode_16.4.app
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "lts/*"
           cache: npm
@@ -674,7 +674,7 @@ jobs:
           unzip -l "${{ runner.temp }}/Obby-${{ needs.collect-version.outputs.current_version }}-unsigned.ipa" | head -n 20
 
       - name: Publish
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.1.1
         with:
           draft: ${{ needs.collect-version.outputs.draft == 'true' }}
           prerelease: ${{ needs.collect-version.outputs.prerelease == 'true' }}
@@ -696,7 +696,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "lts/*"
           cache: npm
@@ -715,7 +715,7 @@ jobs:
           zip -r Obby-${{ needs.collect-version.outputs.current_version}}-web.zip ./dist
 
       - name: Publish
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.1.1
         with:
           draft: ${{ needs.collect-version.outputs.draft == 'true' }}
           prerelease: ${{ needs.collect-version.outputs.prerelease == 'true' }}
